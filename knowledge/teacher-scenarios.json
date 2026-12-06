@@ -37,9 +37,9 @@
         ],
         "discussion": "把“苹果发布新手机”看作待讨论的文本，先明确分类任务需要什么标签体系。打开课程分类节点，区分输入文本、模型表示和类别输出；本页没有执行新闻分类。",
         "choices": [
+          "d0",
           "m0",
-          "q1",
-          "q3"
+          "q1"
         ],
         "math": {
           "rows": [
@@ -251,9 +251,9 @@
         "relation_ids": [],
         "discussion": "回看同一段新闻：学习语言表示与学习新闻类别不是同一个训练目标。分别查范式和任务的课程章节，再解释两者如何衔接。",
         "choices": [
-          "m8",
-          "q9",
-          "q11"
+          "d7",
+          "m10",
+          "q9"
         ]
       },
       {
@@ -320,9 +320,9 @@
         "relation_ids": [],
         "discussion": "用三句话复述预训练、任务微调和分类层，各指出一个课程依据。若要比较模型效果，还需另设数据和评价，本页不提供虚构准确率。",
         "choices": [
+          "d12",
           "m11",
-          "q0",
-          "q2"
+          "q0"
         ]
       },
       {
@@ -542,8 +542,8 @@
         },
         "choices": [
           "m7",
-          "q6",
-          "m9"
+          "d8",
+          "d13"
         ]
       },
       {
@@ -704,9 +704,930 @@
           "example": "q=(1,0)\\ \\Rightarrow H(q)=0"
         },
         "choices": [
+          "d14",
           "q1",
-          "q11",
           "m2"
+        ]
+      },
+      {
+        "id": "d0",
+        "question": "同一条新闻既像科技又像财经，标签该怎么定？",
+        "answer": "先决定任务允许一个标签还是多个标签。类别本来可以重叠时，强迫只选一个会把标注规则的冲突误当成模型错误。",
+        "focus": "TC",
+        "concept_ids": [
+          "TC",
+          "TC-DLTC-B"
+        ],
+        "evidence_ids": [
+          "course:TC",
+          "course:TC-DLTC-B"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d1",
+          "d2",
+          "q0"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "BERT 的预训练与微调 · Devlin 等, 2019",
+            "url": "https://aclanthology.org/N19-1423/"
+          },
+          {
+            "title": "概率校准与温度缩放 · Guo 等, 2017",
+            "url": "https://proceedings.mlr.press/v70/guo17a.html"
+          },
+          {
+            "title": "注意力与解释 · Jain 与 Wallace, 2019",
+            "url": "https://aclanthology.org/N19-1357/"
+          }
+        ],
+        "example": "“苹果发布新手机，股价随后上涨”：标签允许同时属于科技和财经吗？"
+      },
+      {
+        "id": "d1",
+        "question": "多标签时，为什么不能照搬一个softmax？",
+        "answer": "softmax让各类别竞争总和为一的概率。多标签可分别预测每个标签是否出现，常用独立sigmoid与逐标签二元交叉熵；阈值还需单独选择。",
+        "focus": "TC-DLTC-B",
+        "concept_ids": [
+          "TC-DLTC-B",
+          "TC"
+        ],
+        "evidence_ids": [
+          "course:TC-DLTC-B",
+          "course:TC"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d2",
+          "m1",
+          "d16"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "BERT 的预训练与微调 · Devlin 等, 2019",
+            "url": "https://aclanthology.org/N19-1423/"
+          },
+          {
+            "title": "概率校准与温度缩放 · Guo 等, 2017",
+            "url": "https://proceedings.mlr.press/v70/guo17a.html"
+          },
+          {
+            "title": "注意力与解释 · Jain 与 Wallace, 2019",
+            "url": "https://aclanthology.org/N19-1357/"
+          }
+        ],
+        "kind": "derivation",
+        "math": {
+          "rows": [
+            {
+              "tex": "p_k=\\sigma(z_k)",
+              "reason": "每个标签分别预测是否出现"
+            },
+            {
+              "tex": "L=-\\sum_k[y_k\\log p_k+(1-y_k)\\log(1-p_k)]",
+              "reason": "逐标签二元交叉熵；不要求各概率和为1"
+            }
+          ],
+          "example": ""
+        }
+      },
+      {
+        "id": "d2",
+        "question": "两位标注者意见不同，应该直接投票吗？",
+        "answer": "先检查类别定义、边界样本和可用上下文。投票能形成标签，却不能消除规则含混；应保留分歧样本，明确仲裁或多标签规则。",
+        "focus": "LRE-LR-C",
+        "concept_ids": [
+          "LRE-LR-C",
+          "TC"
+        ],
+        "evidence_ids": [
+          "course:LRE-LR-C",
+          "course:TC"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d3",
+          "d0",
+          "d5"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "BERT 的预训练与微调 · Devlin 等, 2019",
+            "url": "https://aclanthology.org/N19-1423/"
+          },
+          {
+            "title": "概率校准与温度缩放 · Guo 等, 2017",
+            "url": "https://proceedings.mlr.press/v70/guo17a.html"
+          },
+          {
+            "title": "注意力与解释 · Jain 与 Wallace, 2019",
+            "url": "https://aclanthology.org/N19-1357/"
+          }
+        ]
+      },
+      {
+        "id": "d3",
+        "question": "同一事件的改写稿分到训练和测试，会怎样？",
+        "answer": "测试可能主要检验是否记住事件线索。可按事件或近重复文本分组划分，再检查来源与时间是否泄漏；清洗规则也应仅由训练集确定。",
+        "focus": "LRE-LE-A",
+        "concept_ids": [
+          "LRE-LE-A",
+          "LRE-LR-C"
+        ],
+        "evidence_ids": [
+          "course:LRE-LE-A",
+          "course:LRE-LR-C"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d4",
+          "d21",
+          "d22"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "BERT 的预训练与微调 · Devlin 等, 2019",
+            "url": "https://aclanthology.org/N19-1423/"
+          },
+          {
+            "title": "概率校准与温度缩放 · Guo 等, 2017",
+            "url": "https://proceedings.mlr.press/v70/guo17a.html"
+          },
+          {
+            "title": "注意力与解释 · Jain 与 Wallace, 2019",
+            "url": "https://aclanthology.org/N19-1357/"
+          }
+        ]
+      },
+      {
+        "id": "d4",
+        "question": "随机划分得分很好，为什么下个月可能失效？",
+        "answer": "未来新闻的实体、词汇和类别比例可能变化。按时间留出测试更贴近上线情境，但要区分数据变化与模型退化，不能只比较一个总分。",
+        "focus": "LRE-LE-A",
+        "concept_ids": [
+          "LRE-LE-A",
+          "TC-DLTC-B"
+        ],
+        "evidence_ids": [
+          "course:LRE-LE-A",
+          "course:TC-DLTC-B"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d5",
+          "d12",
+          "d23"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "BERT 的预训练与微调 · Devlin 等, 2019",
+            "url": "https://aclanthology.org/N19-1423/"
+          },
+          {
+            "title": "概率校准与温度缩放 · Guo 等, 2017",
+            "url": "https://proceedings.mlr.press/v70/guo17a.html"
+          },
+          {
+            "title": "注意力与解释 · Jain 与 Wallace, 2019",
+            "url": "https://aclanthology.org/N19-1357/"
+          }
+        ]
+      },
+      {
+        "id": "d5",
+        "question": "发现一批错例，先换大模型还是先分组？",
+        "answer": "先按歧义标签、长文本、罕见类别、领域变化等原因整理错例。不同原因需要不同改进，分组后再设计对照，才能判断改进解决了什么。",
+        "focus": "LRE-LE-M",
+        "concept_ids": [
+          "LRE-LE-M",
+          "LRE-LE-A"
+        ],
+        "evidence_ids": [
+          "course:LRE-LE-M",
+          "course:LRE-LE-A"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d6",
+          "d10",
+          "d20"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "BERT 的预训练与微调 · Devlin 等, 2019",
+            "url": "https://aclanthology.org/N19-1423/"
+          },
+          {
+            "title": "概率校准与温度缩放 · Guo 等, 2017",
+            "url": "https://proceedings.mlr.press/v70/guo17a.html"
+          },
+          {
+            "title": "注意力与解释 · Jain 与 Wallace, 2019",
+            "url": "https://aclanthology.org/N19-1357/"
+          }
+        ]
+      },
+      {
+        "id": "d6",
+        "question": "CLS和平均池化谁更好，能只看公式决定吗？",
+        "answer": "公式说明聚合方式，不能直接给出效果排序。需要固定编码器、数据和训练预算比较；平均池化还应排除填充位置，否则长度会影响表示。",
+        "focus": "TC-DLTC-B",
+        "concept_ids": [
+          "TC-DLTC-B",
+          "LSA-LR-DR"
+        ],
+        "evidence_ids": [
+          "course:TC-DLTC-B",
+          "course:LSA-LR-DR"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d7",
+          "m9",
+          "d23"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "BERT 的预训练与微调 · Devlin 等, 2019",
+            "url": "https://aclanthology.org/N19-1423/"
+          },
+          {
+            "title": "概率校准与温度缩放 · Guo 等, 2017",
+            "url": "https://proceedings.mlr.press/v70/guo17a.html"
+          },
+          {
+            "title": "注意力与解释 · Jain 与 Wallace, 2019",
+            "url": "https://aclanthology.org/N19-1357/"
+          }
+        ]
+      },
+      {
+        "id": "d7",
+        "question": "数据很少时，只训练分类头有什么取舍？",
+        "answer": "冻结编码器可以减少更新的参数和计算，却限制表示适应新任务。全量微调更灵活，也更依赖数据与优化设置，应在同一验证集上比较。",
+        "focus": "LM-PLM",
+        "concept_ids": [
+          "LM-PLM",
+          "TC-DLTC-B"
+        ],
+        "evidence_ids": [
+          "course:LM-PLM",
+          "course:TC-DLTC-B"
+        ],
+        "relation_ids": [
+          "edge-7"
+        ],
+        "choices": [
+          "d8",
+          "d9",
+          "q2"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "BERT 的预训练与微调 · Devlin 等, 2019",
+            "url": "https://aclanthology.org/N19-1423/"
+          },
+          {
+            "title": "概率校准与温度缩放 · Guo 等, 2017",
+            "url": "https://proceedings.mlr.press/v70/guo17a.html"
+          },
+          {
+            "title": "注意力与解释 · Jain 与 Wallace, 2019",
+            "url": "https://aclanthology.org/N19-1357/"
+          }
+        ]
+      },
+      {
+        "id": "d8",
+        "question": "分类误差究竟怎样改变BERT里的表示？",
+        "answer": "误差先经过分类矩阵传回文本表示，再沿链式法则传入编码器。若编码器被冻结，这条梯度可以被计算，但其参数不会被更新。",
+        "focus": "TC-DLTC-B",
+        "concept_ids": [
+          "TC-DLTC-B",
+          "LM-PLM"
+        ],
+        "evidence_ids": [
+          "course:TC-DLTC-B",
+          "course:LM-PLM"
+        ],
+        "relation_ids": [
+          "edge-7"
+        ],
+        "choices": [
+          "d9",
+          "m7",
+          "d7"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "BERT 的预训练与微调 · Devlin 等, 2019",
+            "url": "https://aclanthology.org/N19-1423/"
+          },
+          {
+            "title": "概率校准与温度缩放 · Guo 等, 2017",
+            "url": "https://proceedings.mlr.press/v70/guo17a.html"
+          },
+          {
+            "title": "注意力与解释 · Jain 与 Wallace, 2019",
+            "url": "https://aclanthology.org/N19-1357/"
+          }
+        ],
+        "kind": "derivation",
+        "math": {
+          "rows": [
+            {
+              "tex": "\\frac{\\partial L}{\\partial h}=W^\\top(p-y)",
+              "reason": "误差先传回表示"
+            },
+            {
+              "tex": "\\frac{\\partial L}{\\partial\\theta}=\\left(\\frac{\\partial h}{\\partial\\theta}\\right)^\\top W^\\top(p-y)",
+              "reason": "再经编码器的雅可比传给参数"
+            }
+          ],
+          "example": ""
+        }
+      },
+      {
+        "id": "d9",
+        "question": "训练损失下降，验证损失反而上升说明什么？",
+        "answer": "这是泛化出现问题的信号，但不能单凭它认定一种原因。可检查过拟合、划分差异和标签噪声；早停依据验证集，最终测试集不参与选择。",
+        "focus": "LRE-LE-A",
+        "concept_ids": [
+          "LRE-LE-A",
+          "TC-DLTC-B"
+        ],
+        "evidence_ids": [
+          "course:LRE-LE-A",
+          "course:TC-DLTC-B"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d10",
+          "d2",
+          "d22"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "BERT 的预训练与微调 · Devlin 等, 2019",
+            "url": "https://aclanthology.org/N19-1423/"
+          },
+          {
+            "title": "概率校准与温度缩放 · Guo 等, 2017",
+            "url": "https://proceedings.mlr.press/v70/guo17a.html"
+          },
+          {
+            "title": "注意力与解释 · Jain 与 Wallace, 2019",
+            "url": "https://aclanthology.org/N19-1357/"
+          }
+        ]
+      },
+      {
+        "id": "d10",
+        "question": "长新闻被截断，关键证据刚好在末尾怎么办？",
+        "answer": "先检查输入保留了哪些内容，再比较首尾拼接、分段编码或分段汇总。更多片段也带来成本和噪声；评价时应单独观察长文本错例。",
+        "focus": "TC-TTC-TPP",
+        "concept_ids": [
+          "TC-TTC-TPP",
+          "TC-DLTC-B"
+        ],
+        "evidence_ids": [
+          "course:TC-TTC-TPP",
+          "course:TC-DLTC-B"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d11",
+          "d5",
+          "d23"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "BERT 的预训练与微调 · Devlin 等, 2019",
+            "url": "https://aclanthology.org/N19-1423/"
+          },
+          {
+            "title": "概率校准与温度缩放 · Guo 等, 2017",
+            "url": "https://proceedings.mlr.press/v70/guo17a.html"
+          },
+          {
+            "title": "注意力与解释 · Jain 与 Wallace, 2019",
+            "url": "https://aclanthology.org/N19-1357/"
+          }
+        ]
+      },
+      {
+        "id": "d11",
+        "question": "只看标题也能分类，是模型已经理解全文吗？",
+        "answer": "标题可能足够，也可能泄漏来源或类别线索。分别比较标题、正文和两者合用，并设计内容与表面线索冲突的样本，才能判断模型依赖什么。",
+        "focus": "TC-TTC-TR",
+        "concept_ids": [
+          "TC-TTC-TR",
+          "TC-DLTC-B"
+        ],
+        "evidence_ids": [
+          "course:TC-TTC-TR",
+          "course:TC-DLTC-B"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d12",
+          "d21",
+          "d18"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "BERT 的预训练与微调 · Devlin 等, 2019",
+            "url": "https://aclanthology.org/N19-1423/"
+          },
+          {
+            "title": "概率校准与温度缩放 · Guo 等, 2017",
+            "url": "https://proceedings.mlr.press/v70/guo17a.html"
+          },
+          {
+            "title": "注意力与解释 · Jain 与 Wallace, 2019",
+            "url": "https://aclanthology.org/N19-1357/"
+          }
+        ]
+      },
+      {
+        "id": "d12",
+        "question": "九成新闻属于同一类，九成准确率算好吗？",
+        "answer": "总猜多数类就能得到九成准确率，却可能完全漏掉其他类别。应同时看混淆矩阵、各类召回与宏平均指标，并和简单基线比较。",
+        "focus": "LRE-LE-A",
+        "concept_ids": [
+          "LRE-LE-A",
+          "TC"
+        ],
+        "evidence_ids": [
+          "course:LRE-LE-A",
+          "course:TC"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d13",
+          "d5",
+          "q11"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "BERT 的预训练与微调 · Devlin 等, 2019",
+            "url": "https://aclanthology.org/N19-1423/"
+          },
+          {
+            "title": "概率校准与温度缩放 · Guo 等, 2017",
+            "url": "https://proceedings.mlr.press/v70/guo17a.html"
+          },
+          {
+            "title": "注意力与解释 · Jain 与 Wallace, 2019",
+            "url": "https://aclanthology.org/N19-1357/"
+          }
+        ]
+      },
+      {
+        "id": "d13",
+        "question": "给少数类更大损失权重，改变了什么？",
+        "answer": "加权损失放大对应样本的梯度贡献，改变优化目标，而不是自动增加有效样本。权重过大也会放大噪声，应结合分层结果调节。",
+        "focus": "TC-DLTC-B",
+        "concept_ids": [
+          "TC-DLTC-B",
+          "LRE-LE-A"
+        ],
+        "evidence_ids": [
+          "course:TC-DLTC-B",
+          "course:LRE-LE-A"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d14",
+          "m6",
+          "d2"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "BERT 的预训练与微调 · Devlin 等, 2019",
+            "url": "https://aclanthology.org/N19-1423/"
+          },
+          {
+            "title": "概率校准与温度缩放 · Guo 等, 2017",
+            "url": "https://proceedings.mlr.press/v70/guo17a.html"
+          },
+          {
+            "title": "注意力与解释 · Jain 与 Wallace, 2019",
+            "url": "https://aclanthology.org/N19-1357/"
+          }
+        ],
+        "kind": "derivation",
+        "math": {
+          "rows": [
+            {
+              "tex": "L=-w_t\\log p_t",
+              "reason": "t为真实类别；权重按任务设定"
+            },
+            {
+              "tex": "\\frac{\\partial L}{\\partial z_k}=w_t(p_k-y_k)",
+              "reason": "同一样本的各类别梯度都被对应真实类权重缩放"
+            }
+          ],
+          "example": ""
+        }
+      },
+      {
+        "id": "d14",
+        "question": "模型说“90%确定”，就真的十次对九次吗？",
+        "answer": "不一定。校准要比较一组相近置信度预测的平均概率与实际正确率；单个样本的高概率、整体准确率和概率是否可信是不同问题。",
+        "focus": "LRE-LE-A",
+        "concept_ids": [
+          "LRE-LE-A",
+          "TC-DLTC-B"
+        ],
+        "evidence_ids": [
+          "course:LRE-LE-A",
+          "course:TC-DLTC-B"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d15",
+          "d17",
+          "d16"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "BERT 的预训练与微调 · Devlin 等, 2019",
+            "url": "https://aclanthology.org/N19-1423/"
+          },
+          {
+            "title": "概率校准与温度缩放 · Guo 等, 2017",
+            "url": "https://proceedings.mlr.press/v70/guo17a.html"
+          },
+          {
+            "title": "注意力与解释 · Jain 与 Wallace, 2019",
+            "url": "https://aclanthology.org/N19-1357/"
+          }
+        ],
+        "example": "教学设问：100条预测都报0.9，实际只有70条正确。"
+      },
+      {
+        "id": "d15",
+        "question": "温度缩放为什么能改概率，却不改最高分的类别？",
+        "answer": "将所有logits除以同一个正温度后再做softmax，会改变分布尖锐程度，但保持分数排序。温度应在留出的校准数据上拟合，不用最终测试集调参。",
+        "focus": "LRE-LE-A",
+        "concept_ids": [
+          "LRE-LE-A",
+          "TC-DLTC-B"
+        ],
+        "evidence_ids": [
+          "course:LRE-LE-A",
+          "course:TC-DLTC-B"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d16",
+          "m2",
+          "d17"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "BERT 的预训练与微调 · Devlin 等, 2019",
+            "url": "https://aclanthology.org/N19-1423/"
+          },
+          {
+            "title": "概率校准与温度缩放 · Guo 等, 2017",
+            "url": "https://proceedings.mlr.press/v70/guo17a.html"
+          },
+          {
+            "title": "注意力与解释 · Jain 与 Wallace, 2019",
+            "url": "https://aclanthology.org/N19-1357/"
+          }
+        ],
+        "kind": "derivation",
+        "math": {
+          "rows": [
+            {
+              "tex": "p_k(T)=\\frac{\\exp(z_k/T)}{\\sum_j\\exp(z_j/T)},\\quad T>0",
+              "reason": "所有logits使用同一个正温度"
+            },
+            {
+              "tex": "\\operatorname*{argmax}_k p_k(T)=\\operatorname*{argmax}_k z_k",
+              "reason": "排序不变；T大于1时分布通常更平缓"
+            }
+          ],
+          "example": ""
+        }
+      },
+      {
+        "id": "d16",
+        "question": "什么时候“暂不判断”比硬给一个类别更合理？",
+        "answer": "可以比较误判代价与转交复核的代价。只有概率足够可信、成本定义清楚，阈值才有解释；还要报告拒答比例，避免靠少回答换漂亮准确率。",
+        "focus": "LRE-LE-A",
+        "concept_ids": [
+          "LRE-LE-A",
+          "TC"
+        ],
+        "evidence_ids": [
+          "course:LRE-LE-A",
+          "course:TC"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d17",
+          "d14",
+          "d23"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "BERT 的预训练与微调 · Devlin 等, 2019",
+            "url": "https://aclanthology.org/N19-1423/"
+          },
+          {
+            "title": "概率校准与温度缩放 · Guo 等, 2017",
+            "url": "https://proceedings.mlr.press/v70/guo17a.html"
+          },
+          {
+            "title": "注意力与解释 · Jain 与 Wallace, 2019",
+            "url": "https://aclanthology.org/N19-1357/"
+          }
+        ],
+        "kind": "derivation",
+        "math": {
+          "rows": [
+            {
+              "tex": "R_{\\rm answer}=C_{\\rm err}(1-p_{\\max})",
+              "reason": "简化假设：错误成本固定，概率已校准"
+            },
+            {
+              "tex": "R_{\\rm review}=C_{\\rm review}",
+              "reason": "简化假设：人工复核可以消除错误"
+            },
+            {
+              "tex": "p_{\\max}\\geq 1-\\frac{C_{\\rm review}}{C_{\\rm err}}",
+              "reason": "回答风险不大于复核成本时才回答"
+            }
+          ],
+          "example": ""
+        },
+        "example": "教学设定：一次误判成本为10，人工复核成本为1。"
+      },
+      {
+        "id": "d17",
+        "question": "校准改善了，分类准确率一定会提高吗？",
+        "answer": "不一定。正温度缩放保持最高分标签，因而通常不改变该决策的准确率；它改善的是概率表达，阈值决策和人工复核才可能随之变化。",
+        "focus": "LRE-LE-A",
+        "concept_ids": [
+          "LRE-LE-A",
+          "TC-DLTC-B"
+        ],
+        "evidence_ids": [
+          "course:LRE-LE-A",
+          "course:TC-DLTC-B"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d18",
+          "d15",
+          "d12"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "BERT 的预训练与微调 · Devlin 等, 2019",
+            "url": "https://aclanthology.org/N19-1423/"
+          },
+          {
+            "title": "概率校准与温度缩放 · Guo 等, 2017",
+            "url": "https://proceedings.mlr.press/v70/guo17a.html"
+          },
+          {
+            "title": "注意力与解释 · Jain 与 Wallace, 2019",
+            "url": "https://aclanthology.org/N19-1357/"
+          }
+        ]
+      },
+      {
+        "id": "d18",
+        "question": "注意力最大的词，就是导致分类的原因吗？",
+        "answer": "注意力权重描述某一层的加权分配，不能单独证明因果解释。表示、值向量和后续层都会影响结果，需要用干预或对照观察预测是否变化。",
+        "focus": "SSA-NN-AM",
+        "concept_ids": [
+          "SSA-NN-AM",
+          "TC-DLTC-B"
+        ],
+        "evidence_ids": [
+          "course:SSA-NN-AM",
+          "course:TC-DLTC-B"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d19",
+          "q3",
+          "d21"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "BERT 的预训练与微调 · Devlin 等, 2019",
+            "url": "https://aclanthology.org/N19-1423/"
+          },
+          {
+            "title": "概率校准与温度缩放 · Guo 等, 2017",
+            "url": "https://proceedings.mlr.press/v70/guo17a.html"
+          },
+          {
+            "title": "注意力与解释 · Jain 与 Wallace, 2019",
+            "url": "https://aclanthology.org/N19-1357/"
+          }
+        ]
+      },
+      {
+        "id": "d19",
+        "question": "删掉一个词后预测变了，就证明这个词重要吗？",
+        "answer": "删除可能同时改变语法、长度和自然程度。可比较替换、遮蔽和保持语义的改写，并检查干预样本是否仍合理；单次变化不足以排除混杂。",
+        "focus": "LRE-LE-M",
+        "concept_ids": [
+          "LRE-LE-M",
+          "SSA-NN-AM"
+        ],
+        "evidence_ids": [
+          "course:LRE-LE-M",
+          "course:SSA-NN-AM"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d20",
+          "d18",
+          "d11"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "BERT 的预训练与微调 · Devlin 等, 2019",
+            "url": "https://aclanthology.org/N19-1423/"
+          },
+          {
+            "title": "概率校准与温度缩放 · Guo 等, 2017",
+            "url": "https://proceedings.mlr.press/v70/guo17a.html"
+          },
+          {
+            "title": "注意力与解释 · Jain 与 Wallace, 2019",
+            "url": "https://aclanthology.org/N19-1357/"
+          }
+        ]
+      },
+      {
+        "id": "d20",
+        "question": "怎样设计“只改一个条件”的最小对照？",
+        "answer": "保持主题和句式接近，只改否定、主体或关键事实，并事先说明标签应否改变。对照既检查该变时能否改变，也检查无关措辞是否不该影响结果。",
+        "focus": "LRE-LR-C",
+        "concept_ids": [
+          "LRE-LR-C",
+          "LRE-LE-A"
+        ],
+        "evidence_ids": [
+          "course:LRE-LR-C",
+          "course:LRE-LE-A"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d21",
+          "d5",
+          "d2"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "BERT 的预训练与微调 · Devlin 等, 2019",
+            "url": "https://aclanthology.org/N19-1423/"
+          },
+          {
+            "title": "概率校准与温度缩放 · Guo 等, 2017",
+            "url": "https://proceedings.mlr.press/v70/guo17a.html"
+          },
+          {
+            "title": "注意力与解释 · Jain 与 Wallace, 2019",
+            "url": "https://aclanthology.org/N19-1357/"
+          }
+        ]
+      },
+      {
+        "id": "d21",
+        "question": "模型总盯着媒体名称，是学到了捷径吗？",
+        "answer": "媒体名称可能与类别相关，却不一定是任务需要的语义证据。可遮去来源、跨来源测试，或构造来源与内容冲突的样本，检验这种依赖是否可靠。",
+        "focus": "TC-TTC-TR",
+        "concept_ids": [
+          "TC-TTC-TR",
+          "TC-DLTC-B"
+        ],
+        "evidence_ids": [
+          "course:TC-TTC-TR",
+          "course:TC-DLTC-B"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d22",
+          "d3",
+          "d19"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "BERT 的预训练与微调 · Devlin 等, 2019",
+            "url": "https://aclanthology.org/N19-1423/"
+          },
+          {
+            "title": "概率校准与温度缩放 · Guo 等, 2017",
+            "url": "https://proceedings.mlr.press/v70/guo17a.html"
+          },
+          {
+            "title": "注意力与解释 · Jain 与 Wallace, 2019",
+            "url": "https://aclanthology.org/N19-1357/"
+          }
+        ]
+      },
+      {
+        "id": "d22",
+        "question": "两次训练差一点，怎样避免挑最好的一次汇报？",
+        "answer": "固定实验协议，记录多个随机种子的结果与波动，同时保持同一划分和选择规则。不要用测试集反复筛选配置；小差异需要结合样本量解释。",
+        "focus": "LRE-LE-A",
+        "concept_ids": [
+          "LRE-LE-A",
+          "LRE-LE-M"
+        ],
+        "evidence_ids": [
+          "course:LRE-LE-A",
+          "course:LRE-LE-M"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d23",
+          "d9",
+          "d4"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "BERT 的预训练与微调 · Devlin 等, 2019",
+            "url": "https://aclanthology.org/N19-1423/"
+          },
+          {
+            "title": "概率校准与温度缩放 · Guo 等, 2017",
+            "url": "https://proceedings.mlr.press/v70/guo17a.html"
+          },
+          {
+            "title": "注意力与解释 · Jain 与 Wallace, 2019",
+            "url": "https://aclanthology.org/N19-1357/"
+          }
+        ]
+      },
+      {
+        "id": "d23",
+        "question": "如果只允许再做一轮实验，怎么选最有价值的改动？",
+        "answer": "根据主要错例提出可检验假设，只改变关键因素，保留基线并同时记录质量、覆盖和计算成本。改进应回答“解决了哪类问题”，而非只换一个模型名。",
+        "focus": "LRE-LE-A",
+        "concept_ids": [
+          "LRE-LE-A",
+          "TC-DLTC-B"
+        ],
+        "evidence_ids": [
+          "course:LRE-LE-A",
+          "course:TC-DLTC-B"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d0",
+          "d5",
+          "q10"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "BERT 的预训练与微调 · Devlin 等, 2019",
+            "url": "https://aclanthology.org/N19-1423/"
+          },
+          {
+            "title": "概率校准与温度缩放 · Guo 等, 2017",
+            "url": "https://proceedings.mlr.press/v70/guo17a.html"
+          },
+          {
+            "title": "注意力与解释 · Jain 与 Wallace, 2019",
+            "url": "https://aclanthology.org/N19-1357/"
+          }
         ]
       }
     ],
@@ -722,6 +1643,35 @@
         "url": "https://arxiv.org/html/1706.03762v7#S3.SS2"
       }
     ],
+    "deepening": {
+      "added": 24,
+      "routes": [
+        [
+          "d0",
+          "d1",
+          "d2",
+          "d3",
+          "d4",
+          "d5"
+        ],
+        [
+          "d6",
+          "d7",
+          "d8",
+          "d9",
+          "d10",
+          "d11"
+        ],
+        [
+          "d12",
+          "d13",
+          "d14",
+          "d15",
+          "d16",
+          "d17"
+        ]
+      ]
+    },
     "concept_ids": [
       "TC-DLTC-B",
       "TC",
@@ -741,7 +1691,9 @@
       "TC-TTC-TR",
       "TC-TTC-MLC",
       "LRE-LE-A",
-      "LRE-LE-M"
+      "LRE-LE-M",
+      "LRE-LR-C",
+      "TC-TTC-TPP"
     ]
   },
   {
@@ -783,9 +1735,9 @@
         ],
         "discussion": "先检查当前数据存了什么。课程包含实体链接、关系识别等概念，却没有人物配偶事实；因此人物问句只能作为动机，不能凭概念图谱生成现实人物答案。",
         "choices": [
+          "d0",
           "m0",
-          "q1",
-          "q3"
+          "q1"
         ],
         "math": {
           "rows": [
@@ -998,9 +1950,9 @@
         ],
         "discussion": "人物问句需要明确目标实体与待查关系。阅读语义解析和形式化查询章节，说明这些概念的作用；本页不连接外部人物数据库。",
         "choices": [
+          "d5",
           "m8",
-          "q9",
-          "q11"
+          "q9"
         ]
       },
       {
@@ -1066,9 +2018,9 @@
         "relation_ids": [],
         "discussion": "尝试从方面级情感到图谱问答。没有记录路径只说明本课程数据的先修边不足，不能据此断言两个研究领域毫无联系。",
         "choices": [
+          "d12",
           "m11",
-          "q0",
-          "q2"
+          "q0"
         ]
       },
       {
@@ -1221,9 +2173,9 @@
           "example": "s\\to a\\to b\\ \\Rightarrow d(b)=2"
         },
         "choices": [
+          "d17",
           "m5",
-          "q4",
-          "m7"
+          "q4"
         ]
       },
       {
@@ -1438,15 +2390,676 @@
           "example": ""
         },
         "choices": [
+          "d13",
           "q1",
-          "q11",
           "m2"
+        ]
+      },
+      {
+        "id": "d0",
+        "question": "问句里的名字对应好几个人，先走哪一条边？",
+        "answer": "先保留实体候选并利用职业、上下文等条件消歧；不能仅因名字一样就选一个节点。缺少区分信息时，询问用户比沿错误实体继续查询更合理。",
+        "focus": "QA-KGQA-EL",
+        "concept_ids": [
+          "QA-KGQA-EL",
+          "IE-NER"
+        ],
+        "evidence_ids": [
+          "course:QA-KGQA-EL",
+          "course:IE-NER"
+        ],
+        "relation_ids": [
+          "edge-34"
+        ],
+        "choices": [
+          "d1",
+          "d2",
+          "q2"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "问答与语义解析 · Berant 等, 2013",
+            "url": "https://aclanthology.org/D13-1160/"
+          }
+        ]
+      },
+      {
+        "id": "d1",
+        "question": "正确实体根本不在候选里，排序还能补救吗？",
+        "answer": "不能。排序只能重排已有候选，候选召回失败会限制最终答案。应分别检查别名覆盖、候选生成和排序，避免把所有错误归给最后一步。",
+        "focus": "QA-KGQA-EL",
+        "concept_ids": [
+          "QA-KGQA-EL",
+          "QA-KGQA"
+        ],
+        "evidence_ids": [
+          "course:QA-KGQA-EL",
+          "course:QA-KGQA"
+        ],
+        "relation_ids": [
+          "edge-35"
+        ],
+        "choices": [
+          "d2",
+          "d20",
+          "m5"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "问答与语义解析 · Berant 等, 2013",
+            "url": "https://aclanthology.org/D13-1160/"
+          }
+        ]
+      },
+      {
+        "id": "d2",
+        "question": "两个候选接近时，怎样提一个有用的澄清问题？",
+        "answer": "优先询问真正能区分候选、用户又容易回答的条件，例如职业或作品。没有必要让用户重复整个问题；澄清后仍须重新核对实体与关系。",
+        "focus": "QA-KGQA-CQA",
+        "concept_ids": [
+          "QA-KGQA-CQA",
+          "QA-KGQA-EL"
+        ],
+        "evidence_ids": [
+          "course:QA-KGQA-CQA",
+          "course:QA-KGQA-EL"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d3",
+          "d0",
+          "d19"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "问答与语义解析 · Berant 等, 2013",
+            "url": "https://aclanthology.org/D13-1160/"
+          }
+        ]
+      },
+      {
+        "id": "d3",
+        "question": "“谁的老师”和“谁教过他”，关系方向一样吗？",
+        "answer": "自然语言表达可不同，但查询变量和边方向必须明确。先写出谁是主体、谁是对象，再检查图谱是否记录该方向或已定义的逆关系。",
+        "focus": "QA-KGQA-RI",
+        "concept_ids": [
+          "QA-KGQA-RI",
+          "QA-KGQA-FQL"
+        ],
+        "evidence_ids": [
+          "course:QA-KGQA-RI",
+          "course:QA-KGQA-FQL"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d4",
+          "m1",
+          "q10"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "问答与语义解析 · Berant 等, 2013",
+            "url": "https://aclanthology.org/D13-1160/"
+          }
+        ]
+      },
+      {
+        "id": "d4",
+        "question": "图谱有“任职于”，问“创办了”能直接复用吗？",
+        "answer": "不能把语义相近的关系当成同一关系。创办、任职和就读的条件不同；需要核对关系定义，缺少目标关系时应说明数据不支持。",
+        "focus": "QA-KGQA-RI",
+        "concept_ids": [
+          "QA-KGQA-RI",
+          "QA-KGQA-KG"
+        ],
+        "evidence_ids": [
+          "course:QA-KGQA-RI",
+          "course:QA-KGQA-KG"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d5",
+          "d12",
+          "q5"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "问答与语义解析 · Berant 等, 2013",
+            "url": "https://aclanthology.org/D13-1160/"
+          }
+        ]
+      },
+      {
+        "id": "d5",
+        "question": "问“某人的配偶在哪所大学任职”，怎样拆开？",
+        "answer": "先定位这个人，再通过配偶关系取得中间实体，最后查询该实体的任职机构。每一跳都必须满足指定关系，而不是任意两跳连通就算答案。",
+        "focus": "QA-KGQA-SP",
+        "concept_ids": [
+          "QA-KGQA-SP",
+          "QA-KGQA-CQA"
+        ],
+        "evidence_ids": [
+          "course:QA-KGQA-SP",
+          "course:QA-KGQA-CQA"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d6",
+          "m2",
+          "d17"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "问答与语义解析 · Berant 等, 2013",
+            "url": "https://aclanthology.org/D13-1160/"
+          }
+        ],
+        "example": "教学查询：“甲的配偶在哪所大学任职？”甲与关系仅用于说明查询结构。"
+      },
+      {
+        "id": "d6",
+        "question": "两条约束都满足，为什么仍可能连错人？",
+        "answer": "组合查询时，中间变量必须指向同一个实体。若“配偶是谁”和“某位任职者在哪”各自成立，却没有共享正确身份，拼起来仍是错误答案。",
+        "focus": "QA-KGQA-FQL",
+        "concept_ids": [
+          "QA-KGQA-FQL",
+          "QA-KGQA-EL"
+        ],
+        "evidence_ids": [
+          "course:QA-KGQA-FQL",
+          "course:QA-KGQA-EL"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d7",
+          "d5",
+          "d21"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "问答与语义解析 · Berant 等, 2013",
+            "url": "https://aclanthology.org/D13-1160/"
+          }
+        ]
+      },
+      {
+        "id": "d7",
+        "question": "“至少一个”和“每一个”能用同一种查询吗？",
+        "answer": "前者只需要找到一个满足条件的对象，后者要检查限定范围内全部对象。必须先明确这个范围是否完整；范围缺失时不能轻易作全称判断。",
+        "focus": "QA-KGQA-LNOI",
+        "concept_ids": [
+          "QA-KGQA-LNOI",
+          "QA-KGQA-CQA"
+        ],
+        "evidence_ids": [
+          "course:QA-KGQA-LNOI",
+          "course:QA-KGQA-CQA"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d8",
+          "m10",
+          "d14"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "问答与语义解析 · Berant 等, 2013",
+            "url": "https://aclanthology.org/D13-1160/"
+          }
+        ]
+      },
+      {
+        "id": "d8",
+        "question": "同一个答案通过两条路径找到，要算两个人吗？",
+        "answer": "计数前要明确统计对象。若统计不同的人，应按实体标识去重；若统计任职记录，则同一人可能有多条。COUNT与去重计数回答的是不同问题。",
+        "focus": "QA-KGQA-LNOI",
+        "concept_ids": [
+          "QA-KGQA-LNOI",
+          "QA-KGQA-FQL"
+        ],
+        "evidence_ids": [
+          "course:QA-KGQA-LNOI",
+          "course:QA-KGQA-FQL"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d9",
+          "m9",
+          "d6"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "问答与语义解析 · Berant 等, 2013",
+            "url": "https://aclanthology.org/D13-1160/"
+          }
+        ],
+        "kind": "derivation",
+        "math": {
+          "rows": [
+            {
+              "tex": "R=[e_1,e_1,e_2],\\quad |R|=3",
+              "reason": "三条命中记录中有重复实体"
+            },
+            {
+              "tex": "|\\operatorname{set}(R)|=2",
+              "reason": "按实体标识去重后是两个对象"
+            }
+          ],
+          "example": ""
+        }
+      },
+      {
+        "id": "d9",
+        "question": "“发表最多的人”能先截取十条记录再排序吗？",
+        "answer": "通常不能。先截断可能丢掉决定排名的记录，应在规定范围内聚合计数，再比较和截取结果；并列、时间范围和数据覆盖都需明确。",
+        "focus": "QA-KGQA-LNOI",
+        "concept_ids": [
+          "QA-KGQA-LNOI",
+          "QA-KGQA-FQL"
+        ],
+        "evidence_ids": [
+          "course:QA-KGQA-LNOI",
+          "course:QA-KGQA-FQL"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d10",
+          "d8",
+          "d13"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "问答与语义解析 · Berant 等, 2013",
+            "url": "https://aclanthology.org/D13-1160/"
+          }
+        ]
+      },
+      {
+        "id": "d10",
+        "question": "问“现在任职哪里”，一条旧关系就够了吗？",
+        "answer": "需要关系的有效时间或可核对的更新信息。历史任职不等于当前任职；缺少时间条件时，答案应说明记录范围，不能自动补出“现在”。",
+        "focus": "QA-KGQA-KG",
+        "concept_ids": [
+          "QA-KGQA-KG",
+          "QA-KGQA-CQA"
+        ],
+        "evidence_ids": [
+          "course:QA-KGQA-KG",
+          "course:QA-KGQA-CQA"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d11",
+          "d9",
+          "d18"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "问答与语义解析 · Berant 等, 2013",
+            "url": "https://aclanthology.org/D13-1160/"
+          }
+        ]
+      },
+      {
+        "id": "d11",
+        "question": "两个来源给出冲突关系，应该多数票决定吗？",
+        "answer": "先检查是否指同一实体、同一时间和同一关系定义。来源可能互相转载，多条记录未必独立；应保留出处与冲突，而不是只按条数选择。",
+        "focus": "QA-KGQA-KG",
+        "concept_ids": [
+          "QA-KGQA-KG",
+          "IE-RE"
+        ],
+        "evidence_ids": [
+          "course:QA-KGQA-KG",
+          "course:IE-RE"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d12",
+          "d10",
+          "d15"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "问答与语义解析 · Berant 等, 2013",
+            "url": "https://aclanthology.org/D13-1160/"
+          }
+        ],
+        "example": "两个来源分别记录“任职于大学A”和“任职于大学B”，但时间信息不同。"
+      },
+      {
+        "id": "d12",
+        "question": "没找到“配偶”关系，能回答“没有配偶”吗？",
+        "answer": "不能自动这样回答。缺失记录可能来自覆盖不足、更新滞后或查询错误；“图谱里未找到”描述的是证据状态，不等于现实中的否定事实。",
+        "focus": "QA-KGQA",
+        "concept_ids": [
+          "QA-KGQA",
+          "QA-KGQA-KG"
+        ],
+        "evidence_ids": [
+          "course:QA-KGQA",
+          "course:QA-KGQA-KG"
+        ],
+        "relation_ids": [
+          "edge-66"
+        ],
+        "choices": [
+          "d13",
+          "m11",
+          "d4"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "问答与语义解析 · Berant 等, 2013",
+            "url": "https://aclanthology.org/D13-1160/"
+          }
+        ]
+      },
+      {
+        "id": "d13",
+        "question": "查询结果是空集，为什么零和未知还要分开？",
+        "answer": "在完整且定义明确的记录范围内，空集可以计为零。若范围不完整或查询失败，零会误导；应分别表示已知为零、未收录和未查成。",
+        "focus": "QA-KGQA-LNOI",
+        "concept_ids": [
+          "QA-KGQA-LNOI",
+          "QA-KGQA-FQL"
+        ],
+        "evidence_ids": [
+          "course:QA-KGQA-LNOI",
+          "course:QA-KGQA-FQL"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d14",
+          "d12",
+          "d8"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "问答与语义解析 · Berant 等, 2013",
+            "url": "https://aclanthology.org/D13-1160/"
+          }
+        ]
+      },
+      {
+        "id": "d14",
+        "question": "什么条件下才可以把“未记录”当作“不成立”？",
+        "answer": "只有先明确任务采用封闭范围，且该范围对所问关系足够完整，才能按约定作封闭世界判断。这个约定适用于数据任务，不自动推广到现实世界。",
+        "focus": "QA-KGQA-KG",
+        "concept_ids": [
+          "QA-KGQA-KG",
+          "QA-KGQA-CQA"
+        ],
+        "evidence_ids": [
+          "course:QA-KGQA-KG",
+          "course:QA-KGQA-CQA"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d15",
+          "d7",
+          "d13"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "问答与语义解析 · Berant 等, 2013",
+            "url": "https://aclanthology.org/D13-1160/"
+          }
+        ]
+      },
+      {
+        "id": "d15",
+        "question": "一条关系有0.8分，就表示八成真实吗？",
+        "answer": "分数可能表示抽取置信度、匹配相似度或排序分，含义并不相同。只有定义和校准明确，才可讨论概率；来源核对不能被一个分数取代。",
+        "focus": "QA-KGQA-KG",
+        "concept_ids": [
+          "QA-KGQA-KG",
+          "IE-RE"
+        ],
+        "evidence_ids": [
+          "course:QA-KGQA-KG",
+          "course:IE-RE"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d16",
+          "d11",
+          "d18"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "问答与语义解析 · Berant 等, 2013",
+            "url": "https://aclanthology.org/D13-1160/"
+          }
+        ]
+      },
+      {
+        "id": "d16",
+        "question": "两条边各有0.9分，可以直接相乘吗？",
+        "answer": "只有在分数确为相应概率、事件和依赖关系定义清楚时，概率乘积才有意义。共享来源或实体错误会使边相关，不能默认独立相乘。",
+        "focus": "QA-KGQA-CQA",
+        "concept_ids": [
+          "QA-KGQA-CQA",
+          "QA-KGQA-KG"
+        ],
+        "evidence_ids": [
+          "course:QA-KGQA-CQA",
+          "course:QA-KGQA-KG"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d17",
+          "m7",
+          "d15"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "问答与语义解析 · Berant 等, 2013",
+            "url": "https://aclanthology.org/D13-1160/"
+          }
+        ]
+      },
+      {
+        "id": "d17",
+        "question": "找到一条最短路径，为什么还不等于回答了问题？",
+        "answer": "最短路径只保证连通时跳数少。问答还要求关系类型、方向、变量与时间条件符合问意；路径存在和结论被支持是两层判断。",
+        "focus": "QA-KGQA",
+        "concept_ids": [
+          "QA-KGQA",
+          "QA-KGQA-SP"
+        ],
+        "evidence_ids": [
+          "course:QA-KGQA",
+          "course:QA-KGQA-SP"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d18",
+          "m4",
+          "d5"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "问答与语义解析 · Berant 等, 2013",
+            "url": "https://aclanthology.org/D13-1160/"
+          }
+        ]
+      },
+      {
+        "id": "d18",
+        "question": "怎样让老师从答案反查到每一条依据？",
+        "answer": "展示答案绑定的实体标识、所用关系及出处，并说明过滤条件与查询范围。能追溯到来源有助于核查，但来源本身是否可靠仍要判断。",
+        "focus": "QA-KGQA-FQL",
+        "concept_ids": [
+          "QA-KGQA-FQL",
+          "QA-KGQA-KG"
+        ],
+        "evidence_ids": [
+          "course:QA-KGQA-FQL",
+          "course:QA-KGQA-KG"
+        ],
+        "relation_ids": [
+          "edge-37"
+        ],
+        "choices": [
+          "d19",
+          "q7",
+          "d11"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "问答与语义解析 · Berant 等, 2013",
+            "url": "https://aclanthology.org/D13-1160/"
+          }
+        ]
+      },
+      {
+        "id": "d19",
+        "question": "只回答最容易的问题，准确率会不会虚高？",
+        "answer": "会。应同时报告回答覆盖率和已回答部分的正确率，并说明拒答规则。覆盖下降时准确率上升，可能只是把难题留空，而非问答能力提升。",
+        "focus": "LRE-LE-A",
+        "concept_ids": [
+          "LRE-LE-A",
+          "QA-KGQA"
+        ],
+        "evidence_ids": [
+          "course:LRE-LE-A",
+          "course:QA-KGQA"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d20",
+          "d2",
+          "d12"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "问答与语义解析 · Berant 等, 2013",
+            "url": "https://aclanthology.org/D13-1160/"
+          }
+        ]
+      },
+      {
+        "id": "d20",
+        "question": "实体、关系、查询都不错，为什么整链仍会出错？",
+        "answer": "整链依赖多个环节共同成功。可以按条件概率分解成功事件，再分别测候选、解析和执行；不能把各阶段独立测试的准确率随意相乘。",
+        "focus": "QA-KGQA",
+        "concept_ids": [
+          "QA-KGQA",
+          "QA-KGQA-SP"
+        ],
+        "evidence_ids": [
+          "course:QA-KGQA",
+          "course:QA-KGQA-SP"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d21",
+          "d1",
+          "d6"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "问答与语义解析 · Berant 等, 2013",
+            "url": "https://aclanthology.org/D13-1160/"
+          }
+        ],
+        "kind": "derivation",
+        "math": {
+          "rows": [
+            {
+              "tex": "P(E,R,Q)=P(E)P(R\\mid E)P(Q\\mid E,R)",
+              "reason": "E、R、Q分别表示实体、关系与查询成功"
+            },
+            {
+              "tex": "0.9\\times0.9\\times0.9=0.729",
+              "reason": "仅当三个数分别是上述条件概率，才能这样代入"
+            }
+          ],
+          "example": ""
+        }
+      },
+      {
+        "id": "d21",
+        "question": "怎样区分是实体错了，还是查询逻辑错了？",
+        "answer": "固定其余环节，分别替换为正确实体、正确关系或正确查询，观察错误是否消失。这是诊断用的对照，不能把人工纠正后的结果当作原系统成绩。",
+        "focus": "QA-KGQA-SP",
+        "concept_ids": [
+          "QA-KGQA-SP",
+          "QA-KGQA-EL"
+        ],
+        "evidence_ids": [
+          "course:QA-KGQA-SP",
+          "course:QA-KGQA-EL"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d0",
+          "d20",
+          "d17"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "问答与语义解析 · Berant 等, 2013",
+            "url": "https://aclanthology.org/D13-1160/"
+          }
         ]
       }
     ],
     "entry": "q0",
     "boundary": "课程讲解与教学推导；数值代入为教学输入，不是模型运行结果。阅读选择不代表图谱关系。",
     "references": [],
+    "deepening": {
+      "added": 22,
+      "routes": [
+        [
+          "d0",
+          "d1",
+          "d2",
+          "d3",
+          "d4",
+          "d5"
+        ],
+        [
+          "d6",
+          "d7",
+          "d8",
+          "d9",
+          "d10",
+          "d11"
+        ],
+        [
+          "d12",
+          "d13",
+          "d14",
+          "d15",
+          "d16",
+          "d17"
+        ]
+      ]
+    },
     "concept_ids": [
       "QA-KGQA",
       "QA-KGQA-KG",
@@ -1458,7 +3071,8 @@
       "QA-KGQA-FQL",
       "QA-KGQA-LNOI",
       "QA-KGQA-CQA",
-      "SA-SAG-A"
+      "SA-SAG-A",
+      "LRE-LE-A"
     ]
   },
   {
@@ -1499,9 +3113,9 @@
         ],
         "discussion": "把订票需求视作需要多轮澄清的任务：出发地、目的地和时间都可能尚不完整。先阅读任务导向系统定义，明确课堂分析不查询航班，也不会生成订单。",
         "choices": [
+          "d0",
           "m0",
-          "q1",
-          "q3"
+          "q1"
         ],
         "math": {
           "rows": [
@@ -1684,9 +3298,9 @@
         ],
         "discussion": "把日期改成“后天”后，分别检查哪些槽位变化、哪些应该继承。状态追踪结合当前话语和历史来维护目标，不是简单保存最后一句话。",
         "choices": [
-          "m7",
-          "q8",
-          "q10"
+          "d1",
+          "m0",
+          "q8"
         ]
       },
       {
@@ -1753,9 +3367,9 @@
         "relation_ids": [],
         "discussion": "回看日期更改是否生效、未提供的信息是否被追问、已知条件是否保留。课程可说明评价维度，但本例没有真实预订成功记录。",
         "choices": [
-          "m10",
-          "q0",
-          "q2"
+          "d17",
+          "m11",
+          "q0"
         ]
       },
       {
@@ -1970,9 +3584,9 @@
           "example": ""
         },
         "choices": [
+          "d10",
           "m7",
-          "q6",
-          "m9"
+          "q6"
         ]
       },
       {
@@ -2125,9 +3739,607 @@
           "example": ""
         },
         "choices": [
+          "d19",
           "q1",
-          "q0",
           "m2"
+        ]
+      },
+      {
+        "id": "d0",
+        "question": "用户只说“改成后天”，系统凭什么知道改什么？",
+        "answer": "要结合当前任务与历史槽位，识别这是日期修改而非新行程。原出发地和目的地可以继承，但上下文不明确时应先澄清，不能盲目套用上一单。",
+        "focus": "HMD-TOD-DST",
+        "concept_ids": [
+          "HMD-TOD-DST",
+          "HMD-TOD-NLU"
+        ],
+        "evidence_ids": [
+          "course:HMD-TOD-DST",
+          "course:HMD-TOD-NLU"
+        ],
+        "relation_ids": [
+          "edge-39"
+        ],
+        "choices": [
+          "d1",
+          "m0",
+          "q7"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "信念状态与对话策略 · Young 等, 2013",
+            "url": "https://mi.eng.cam.ac.uk/~sjy/papers/ygtw13.pdf"
+          }
+        ]
+      },
+      {
+        "id": "d1",
+        "question": "“没说日期”和“日期不限”是同一种空值吗？",
+        "answer": "不是。未提供表示尚不确定，不限表示用户明确接受任意日期，清除旧日期又是另一种操作。把三者都写成空值，会导致错误追问或错误继承。",
+        "focus": "HMD-TOD-DST",
+        "concept_ids": [
+          "HMD-TOD-DST",
+          "HMD-TOD-DP"
+        ],
+        "evidence_ids": [
+          "course:HMD-TOD-DST",
+          "course:HMD-TOD-DP"
+        ],
+        "relation_ids": [
+          "edge-40"
+        ],
+        "choices": [
+          "d2",
+          "d4",
+          "m1"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "信念状态与对话策略 · Young 等, 2013",
+            "url": "https://mi.eng.cam.ac.uk/~sjy/papers/ygtw13.pdf"
+          }
+        ],
+        "example": "“还没想好哪天”“哪天都行”“先把旧日期清掉”：三句话应怎样更新？"
+      },
+      {
+        "id": "d2",
+        "question": "“不要北京，改去上海”，应该保留几个目的地？",
+        "answer": "要同时识别否定旧值与指定新值，而不是把两个城市都加入候选。更新后保留修改来源，并检查出发地、日期等未被明确改动的槽位。",
+        "focus": "HMD-TOD-NLU",
+        "concept_ids": [
+          "HMD-TOD-NLU",
+          "HMD-TOD-DST"
+        ],
+        "evidence_ids": [
+          "course:HMD-TOD-NLU",
+          "course:HMD-TOD-DST"
+        ],
+        "relation_ids": [
+          "edge-39"
+        ],
+        "choices": [
+          "d3",
+          "d0",
+          "q3"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "信念状态与对话策略 · Young 等, 2013",
+            "url": "https://mi.eng.cam.ac.uk/~sjy/papers/ygtw13.pdf"
+          }
+        ]
+      },
+      {
+        "id": "d3",
+        "question": "“去北京，不对，还是上海”，谁覆盖谁？",
+        "answer": "修正顺序需要结合表达结构。最后一句通常提供更正，但“上海也不去”又是否定；应保留事件顺序和否定范围，不能机械选最后出现的地名。",
+        "focus": "HMD-TOD-DST",
+        "concept_ids": [
+          "HMD-TOD-DST",
+          "HMD-TOD-NLU"
+        ],
+        "evidence_ids": [
+          "course:HMD-TOD-DST",
+          "course:HMD-TOD-NLU"
+        ],
+        "relation_ids": [
+          "edge-39"
+        ],
+        "choices": [
+          "d4",
+          "d2",
+          "d8"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "信念状态与对话策略 · Young 等, 2013",
+            "url": "https://mi.eng.cam.ac.uk/~sjy/papers/ygtw13.pdf"
+          }
+        ]
+      },
+      {
+        "id": "d4",
+        "question": "槽位值都识别对了，行程就一定合理吗？",
+        "answer": "还要检查组合约束，例如出发与到达地点是否冲突、日期是否在允许范围。单个槽位的高置信度不保证整组状态有效。",
+        "focus": "HMD-TOD-DST",
+        "concept_ids": [
+          "HMD-TOD-DST",
+          "HMD-TOD-DP"
+        ],
+        "evidence_ids": [
+          "course:HMD-TOD-DST",
+          "course:HMD-TOD-DP"
+        ],
+        "relation_ids": [
+          "edge-40"
+        ],
+        "choices": [
+          "d5",
+          "m2",
+          "d1"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "信念状态与对话策略 · Young 等, 2013",
+            "url": "https://mi.eng.cam.ac.uk/~sjy/papers/ygtw13.pdf"
+          }
+        ]
+      },
+      {
+        "id": "d5",
+        "question": "“明天”跨过午夜后还指同一天吗？",
+        "answer": "相对日期需要保存解释所依据的时间与时区。后续轮次可复用已经确认的具体日期；如果用户重新说“明天”，需要按新语境判断是否修改。",
+        "focus": "HMD-TOD-DST",
+        "concept_ids": [
+          "HMD-TOD-DST",
+          "HMD-TOD-NLU"
+        ],
+        "evidence_ids": [
+          "course:HMD-TOD-DST",
+          "course:HMD-TOD-NLU"
+        ],
+        "relation_ids": [
+          "edge-39"
+        ],
+        "choices": [
+          "d6",
+          "d0",
+          "d4"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "信念状态与对话策略 · Young 等, 2013",
+            "url": "https://mi.eng.cam.ac.uk/~sjy/papers/ygtw13.pdf"
+          }
+        ]
+      },
+      {
+        "id": "d6",
+        "question": "用户临时问天气，原来的订票状态要清空吗？",
+        "answer": "可以暂存订票任务并处理插入问题，再确认是否继续。任务切换与取消不同；回来时应说明仍保留哪些条件，避免把另一个任务的地点混进来。",
+        "focus": "HMD-TOD-DP",
+        "concept_ids": [
+          "HMD-TOD-DP",
+          "HMD-TOD-DST"
+        ],
+        "evidence_ids": [
+          "course:HMD-TOD-DP",
+          "course:HMD-TOD-DST"
+        ],
+        "relation_ids": [
+          "edge-40"
+        ],
+        "choices": [
+          "d7",
+          "d8",
+          "q8"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "信念状态与对话策略 · Young 等, 2013",
+            "url": "https://mi.eng.cam.ac.uk/~sjy/papers/ygtw13.pdf"
+          }
+        ]
+      },
+      {
+        "id": "d7",
+        "question": "“照刚才那样再来一次”，能直接复制全部条件吗？",
+        "answer": "先确认“刚才”指哪次方案以及是否需要新的操作。复制偏好和重复提交不是同一件事；涉及会产生实际结果的动作，应重新核对关键条件。",
+        "focus": "HMD-TOD-NLU",
+        "concept_ids": [
+          "HMD-TOD-NLU",
+          "HMD-TOD-DP"
+        ],
+        "evidence_ids": [
+          "course:HMD-TOD-NLU",
+          "course:HMD-TOD-DP"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d8",
+          "d6",
+          "d15"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "信念状态与对话策略 · Young 等, 2013",
+            "url": "https://mi.eng.cam.ac.uk/~sjy/papers/ygtw13.pdf"
+          }
+        ]
+      },
+      {
+        "id": "d8",
+        "question": "发现上一轮误解了城市，能只改当前回复吗？",
+        "answer": "还需回查由错误城市产生的状态和后续选择。带来源的状态记录便于撤销依赖它的更新，再用修正后的条件继续，而不是只改一句解释。",
+        "focus": "HMD-TOD-DST",
+        "concept_ids": [
+          "HMD-TOD-DST",
+          "HMD-TOD-DP"
+        ],
+        "evidence_ids": [
+          "course:HMD-TOD-DST",
+          "course:HMD-TOD-DP"
+        ],
+        "relation_ids": [
+          "edge-40"
+        ],
+        "choices": [
+          "d9",
+          "d3",
+          "d18"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "信念状态与对话策略 · Young 等, 2013",
+            "url": "https://mi.eng.cam.ac.uk/~sjy/papers/ygtw13.pdf"
+          }
+        ]
+      },
+      {
+        "id": "d9",
+        "question": "两个日期候选很接近，为什么不直接选最大的？",
+        "answer": "保留候选分布可以避免过早丢失不确定性。若猜错会显著改变行程，应选择确认动作；只有在成本与风险允许时才可继续默认方案。",
+        "focus": "HMD-TOD-DST",
+        "concept_ids": [
+          "HMD-TOD-DST",
+          "HMD-TOD-DP"
+        ],
+        "evidence_ids": [
+          "course:HMD-TOD-DST",
+          "course:HMD-TOD-DP"
+        ],
+        "relation_ids": [
+          "edge-40"
+        ],
+        "choices": [
+          "d10",
+          "m1",
+          "d11"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "信念状态与对话策略 · Young 等, 2013",
+            "url": "https://mi.eng.cam.ac.uk/~sjy/papers/ygtw13.pdf"
+          }
+        ]
+      },
+      {
+        "id": "d10",
+        "question": "哪个问题最能降低不确定性，就一定先问它吗？",
+        "answer": "不一定。信息收益还要和用户回答成本、错误后果及当前任务阻塞程度比较。有时一个容易确认的关键条件，比复杂但信息量大的问题更合适。",
+        "focus": "HMD-TOD-DP",
+        "concept_ids": [
+          "HMD-TOD-DP",
+          "HMD-TOD-DST"
+        ],
+        "evidence_ids": [
+          "course:HMD-TOD-DP",
+          "course:HMD-TOD-DST"
+        ],
+        "relation_ids": [
+          "edge-40"
+        ],
+        "choices": [
+          "d11",
+          "m6",
+          "d12"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "信念状态与对话策略 · Young 等, 2013",
+            "url": "https://mi.eng.cam.ac.uk/~sjy/papers/ygtw13.pdf"
+          }
+        ]
+      },
+      {
+        "id": "d11",
+        "question": "猜错日期的代价很高时，确认阈值怎样变化？",
+        "answer": "可以比较直接执行的期望错误损失与确认成本。错误越贵，越倾向先确认；这个比较依赖可信概率与明确成本，页面数值只是教学设定。",
+        "focus": "HMD-TOD-DP",
+        "concept_ids": [
+          "HMD-TOD-DP",
+          "HMD-DSE"
+        ],
+        "evidence_ids": [
+          "course:HMD-TOD-DP",
+          "course:HMD-DSE"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d12",
+          "m7",
+          "d9"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "信念状态与对话策略 · Young 等, 2013",
+            "url": "https://mi.eng.cam.ac.uk/~sjy/papers/ygtw13.pdf"
+          }
+        ],
+        "kind": "derivation",
+        "math": {
+          "rows": [
+            {
+              "tex": "R_{\\rm act}=(1-p)C_{\\rm error}",
+              "reason": "简化假设：不确认而执行的错误损失"
+            },
+            {
+              "tex": "R_{\\rm ask}=C_{\\rm ask}",
+              "reason": "简化假设：一次确认能消除歧义"
+            },
+            {
+              "tex": "R_{\\rm ask}<R_{\\rm act}\\ \\Rightarrow\\ \\text{ask}",
+              "reason": "比较确认成本与错误风险"
+            }
+          ],
+          "example": ""
+        },
+        "example": "教学设定：日期正确概率0.8，猜错成本20，再确认一次成本1。"
+      },
+      {
+        "id": "d12",
+        "question": "每一步都确认，为什么也可能是差的策略？",
+        "answer": "反复确认增加轮次与疲劳，可能导致用户退出。应优先确认高风险或有歧义的条件，对明确且低风险的信息合理继承，同时保留用户纠正入口。",
+        "focus": "HMD-TOD-DP",
+        "concept_ids": [
+          "HMD-TOD-DP",
+          "HMD-DSE"
+        ],
+        "evidence_ids": [
+          "course:HMD-TOD-DP",
+          "course:HMD-DSE"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d13",
+          "d10",
+          "m8"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "信念状态与对话策略 · Young 等, 2013",
+            "url": "https://mi.eng.cam.ac.uk/~sjy/papers/ygtw13.pdf"
+          }
+        ]
+      },
+      {
+        "id": "d13",
+        "question": "说“明白了”为什么不等于状态真的更新了？",
+        "answer": "回复应从最终任务状态生成，并复述被改动的关键条件。如果语言层只沿用旧句子，可能出现表面确认、内部仍是旧日期的不同步。",
+        "focus": "HMD-TOD-NLG",
+        "concept_ids": [
+          "HMD-TOD-NLG",
+          "HMD-TOD-DST"
+        ],
+        "evidence_ids": [
+          "course:HMD-TOD-NLG",
+          "course:HMD-TOD-DST"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d14",
+          "m10",
+          "q9"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "信念状态与对话策略 · Young 等, 2013",
+            "url": "https://mi.eng.cam.ac.uk/~sjy/papers/ygtw13.pdf"
+          }
+        ]
+      },
+      {
+        "id": "d14",
+        "question": "用户说“先看看”，能理解为确认订票吗？",
+        "answer": "查看方案、表达偏好和授权执行是不同意图。需要明确区分查询与提交，未取得明确确认时保持在可修改状态。本页只讨论策略，不执行订票。",
+        "focus": "HMD-TOD-DP",
+        "concept_ids": [
+          "HMD-TOD-DP",
+          "HMD-TOD-NLU"
+        ],
+        "evidence_ids": [
+          "course:HMD-TOD-DP",
+          "course:HMD-TOD-NLU"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d15",
+          "d7",
+          "d13"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "信念状态与对话策略 · Young 等, 2013",
+            "url": "https://mi.eng.cam.ac.uk/~sjy/papers/ygtw13.pdf"
+          }
+        ]
+      },
+      {
+        "id": "d15",
+        "question": "点了两次确认，应该产生两次结果吗？",
+        "answer": "一次已经确认的操作应有可辨认的状态；重复输入需要先查清是否完成，而不是再做一次。教学重点是区分新任务、重试和重复确认。",
+        "focus": "HMD-TOD-DP",
+        "concept_ids": [
+          "HMD-TOD-DP",
+          "HMD-TOD-DST"
+        ],
+        "evidence_ids": [
+          "course:HMD-TOD-DP",
+          "course:HMD-TOD-DST"
+        ],
+        "relation_ids": [
+          "edge-40"
+        ],
+        "choices": [
+          "d16",
+          "d14",
+          "d17"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "信念状态与对话策略 · Young 等, 2013",
+            "url": "https://mi.eng.cam.ac.uk/~sjy/papers/ygtw13.pdf"
+          }
+        ]
+      },
+      {
+        "id": "d16",
+        "question": "查询失败时，为什么不能沿用旧方案说成功？",
+        "answer": "旧方案可能已经失效。回复应说明当前未完成、哪些信息仍可用，以及可以重试或修改什么条件；不能把流畅的安慰语当作完成结果。",
+        "focus": "HMD-TOD-NLG",
+        "concept_ids": [
+          "HMD-TOD-NLG",
+          "HMD-TOD-DP"
+        ],
+        "evidence_ids": [
+          "course:HMD-TOD-NLG",
+          "course:HMD-TOD-DP"
+        ],
+        "relation_ids": [
+          "edge-41"
+        ],
+        "choices": [
+          "d17",
+          "d13",
+          "d8"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "信念状态与对话策略 · Young 等, 2013",
+            "url": "https://mi.eng.cam.ac.uk/~sjy/papers/ygtw13.pdf"
+          }
+        ]
+      },
+      {
+        "id": "d17",
+        "question": "单个槽位九成都对，整轮状态为什么可能差很多？",
+        "answer": "整轮状态要求所有必要槽位同时正确。若四个槽位错误相互独立、各自正确率为0.9，全部正确才约为0.656；实际相关性还会改变这个值。",
+        "focus": "HMD-DSE-O",
+        "concept_ids": [
+          "HMD-DSE-O",
+          "HMD-TOD-DST"
+        ],
+        "evidence_ids": [
+          "course:HMD-DSE-O",
+          "course:HMD-TOD-DST"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d18",
+          "m9",
+          "d4"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "信念状态与对话策略 · Young 等, 2013",
+            "url": "https://mi.eng.cam.ac.uk/~sjy/papers/ygtw13.pdf"
+          }
+        ],
+        "kind": "derivation",
+        "math": {
+          "rows": [
+            {
+              "tex": "P(\\text{all correct})=\\prod_{i=1}^{4}P(S_i)",
+              "reason": "此式仅在四个槽位的正确事件相互独立时成立"
+            },
+            {
+              "tex": "0.9^4=0.6561",
+              "reason": "教学代入；不代表系统实测成功率"
+            }
+          ],
+          "example": ""
+        }
+      },
+      {
+        "id": "d18",
+        "question": "怎样区分理解错、记忆错和策略错？",
+        "answer": "对照每轮输入、抽取结果、更新前后状态和所选动作。槽位抽取正确却继承错误属于状态问题；状态正确仍过早确认，则属于策略问题。",
+        "focus": "HMD-DSE",
+        "concept_ids": [
+          "HMD-DSE",
+          "HMD-TOD-NLU"
+        ],
+        "evidence_ids": [
+          "course:HMD-DSE",
+          "course:HMD-TOD-NLU"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d19",
+          "d8",
+          "d13"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "信念状态与对话策略 · Young 等, 2013",
+            "url": "https://mi.eng.cam.ac.uk/~sjy/papers/ygtw13.pdf"
+          }
+        ]
+      },
+      {
+        "id": "d19",
+        "question": "用户模拟器通过了，真实用户就一定满意吗？",
+        "answer": "模拟器覆盖的是设定的行为分布，难以穷尽真实用户的省略、纠正和中断。应补充人工走查与失败案例，分别记录完成率、轮次和用户负担。",
+        "focus": "HMD-DSE-US",
+        "concept_ids": [
+          "HMD-DSE-US",
+          "HMD-DSE-S"
+        ],
+        "evidence_ids": [
+          "course:HMD-DSE-US",
+          "course:HMD-DSE-S"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d0",
+          "q10",
+          "d12"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "信念状态与对话策略 · Young 等, 2013",
+            "url": "https://mi.eng.cam.ac.uk/~sjy/papers/ygtw13.pdf"
+          }
         ]
       }
     ],
@@ -2139,6 +4351,35 @@
         "url": "https://web.stanford.edu/~jurafsky/slp3/4.pdf"
       }
     ],
+    "deepening": {
+      "added": 20,
+      "routes": [
+        [
+          "d0",
+          "d1",
+          "d2",
+          "d3",
+          "d4",
+          "d5"
+        ],
+        [
+          "d6",
+          "d7",
+          "d8",
+          "d9",
+          "d10",
+          "d11"
+        ],
+        [
+          "d12",
+          "d13",
+          "d14",
+          "d15",
+          "d16",
+          "d17"
+        ]
+      ]
+    },
     "concept_ids": [
       "HMD-TOD",
       "HMD-TOD-NLU",
@@ -2154,7 +4395,8 @@
       "HMD-TOD-NLG",
       "HMD-DSE",
       "HMD-DSE-S",
-      "HMD-DSE-O"
+      "HMD-DSE-O",
+      "HMD-DSE-US"
     ]
   },
   {
@@ -2198,9 +4440,9 @@
         ],
         "discussion": "以源句和目标句的联系为背景，先定位翻译中的 Transformer。分别查看编码器、解码器和注意力概念，确认当前是在学习结构，没有生成实际译文。",
         "choices": [
+          "d0",
           "m0",
-          "q1",
-          "q3"
+          "q1"
         ],
         "math": {
           "rows": [
@@ -2423,9 +4665,9 @@
         "relation_ids": [],
         "discussion": "沿原文检查解码要解决的问题，解释为什么生成目标句仍需要选择。课堂可讨论候选句，但本页没有真实候选概率。",
         "choices": [
-          "m9",
-          "q10",
-          "q1"
+          "d4",
+          "m6",
+          "q10"
         ]
       },
       {
@@ -2446,9 +4688,9 @@
         "relation_ids": [],
         "discussion": "把例句放入一段文章，讨论上下文可能增加哪些约束。以课程原文解释篇章翻译，再用人工评价视角检查译文是否保留原意。",
         "choices": [
+          "d10",
           "m10",
-          "q0",
-          "q2"
+          "q0"
         ]
       },
       {
@@ -2663,9 +4905,9 @@
           "example": ""
         },
         "choices": [
+          "d5",
           "m7",
-          "q6",
-          "m9"
+          "q6"
         ]
       },
       {
@@ -2818,9 +5060,590 @@
           "example": "c=r,\\ p_1=p_2=0.5\\ \\Rightarrow \\operatorname{BLEU}=0.5"
         },
         "choices": [
+          "d17",
           "q1",
-          "q0",
           "m2"
+        ]
+      },
+      {
+        "id": "d0",
+        "question": "译文很通顺，为什么仍可能翻错意思？",
+        "answer": "通顺主要说明目标语言自然，忠实还要求保留源句事实、关系与限定。评价时应分开检查流畅度和语义是否遗漏、添加或颠倒。",
+        "focus": "MT-N-EDF",
+        "concept_ids": [
+          "MT-N-EDF",
+          "LRE-LE-M"
+        ],
+        "evidence_ids": [
+          "course:MT-N-EDF",
+          "course:LRE-LE-M"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d1",
+          "d17",
+          "q0"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "神经翻译的六类挑战 · Koehn 与 Knowles, 2017",
+            "url": "https://aclanthology.org/W17-3204/"
+          }
+        ]
+      },
+      {
+        "id": "d1",
+        "question": "人名和数字只错一点，为什么可能比语法错更严重？",
+        "answer": "错误重要性取决于任务。金额、日期、否定和实体可能改变事实，不能只数词是否匹配；应单独检查关键内容是否准确保留。",
+        "focus": "MT-N-D",
+        "concept_ids": [
+          "MT-N-D",
+          "LRE-LE-M"
+        ],
+        "evidence_ids": [
+          "course:MT-N-D",
+          "course:LRE-LE-M"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d2",
+          "d16",
+          "d19"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "神经翻译的六类挑战 · Koehn 与 Knowles, 2017",
+            "url": "https://aclanthology.org/W17-3204/"
+          }
+        ]
+      },
+      {
+        "id": "d2",
+        "question": "罕见词被切成子词，就一定能正确翻译吗？",
+        "answer": "子词能缓解完整词不在词表的问题，但不保证理解新名称或专业词。仍要结合上下文、复制需要和术语约束，检查是否产生貌似自然的错译。",
+        "focus": "MT-N-EDF",
+        "concept_ids": [
+          "MT-N-EDF",
+          "TC-TTC-TPP"
+        ],
+        "evidence_ids": [
+          "course:MT-N-EDF",
+          "course:TC-TTC-TPP"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d3",
+          "d1",
+          "d15"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "神经翻译的六类挑战 · Koehn 与 Knowles, 2017",
+            "url": "https://aclanthology.org/W17-3204/"
+          }
+        ]
+      },
+      {
+        "id": "d3",
+        "question": "训练时看正确前缀，测试时为什么会越错越远？",
+        "answer": "训练常使用参考前缀，生成时则使用自身已输出的前缀。早期错误会改变后续条件，形成分布差异；应观察完整生成结果，而不只看逐词训练损失。",
+        "focus": "MT-N-TT",
+        "concept_ids": [
+          "MT-N-TT",
+          "MT-N-D"
+        ],
+        "evidence_ids": [
+          "course:MT-N-TT",
+          "course:MT-N-D"
+        ],
+        "relation_ids": [
+          "edge-60"
+        ],
+        "choices": [
+          "d4",
+          "m2",
+          "d6"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "神经翻译的六类挑战 · Koehn 与 Knowles, 2017",
+            "url": "https://aclanthology.org/W17-3204/"
+          }
+        ]
+      },
+      {
+        "id": "d4",
+        "question": "每一步都选概率最大的词，会得到最好整句吗？",
+        "answer": "不一定。局部最优前缀可能压低后续序列概率，较小的第一步概率也可能接出更好的整句。贪心选择没有保留这些替代前缀。",
+        "focus": "MT-N-D",
+        "concept_ids": [
+          "MT-N-D",
+          "MT-N-EDF"
+        ],
+        "evidence_ids": [
+          "course:MT-N-D",
+          "course:MT-N-EDF"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d5",
+          "m6",
+          "d7"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "神经翻译的六类挑战 · Koehn 与 Knowles, 2017",
+            "url": "https://aclanthology.org/W17-3204/"
+          }
+        ],
+        "kind": "derivation",
+        "math": {
+          "rows": [
+            {
+              "tex": "P(A)=0.6,\\ P(B)=0.4",
+              "reason": "教学简化：只有两个可能的第一步"
+            },
+            {
+              "tex": "P(A,\\mathrm{EOS})=0.6(0.5)=0.30",
+              "reason": "A下以0.5概率结束；另一分支再均分为更低概率完整序列"
+            },
+            {
+              "tex": "P(B,\\mathrm{EOS})=0.4(0.9)=0.36",
+              "reason": "贪心先选A，却错过更高概率的完整候选"
+            }
+          ],
+          "example": ""
+        },
+        "example": "简化生成树：第一步有A、B两个候选，完整译文还包括后续词和结束符。"
+      },
+      {
+        "id": "d5",
+        "question": "束宽开得更大，翻译质量就一定更高吗？",
+        "answer": "更大的搜索范围不保证更好的译文。模型分数与真实质量可能不一致，还可能偏好过短结果；应把搜索是否找到高分与高分是否代表好译文分开。",
+        "focus": "MT-N-D",
+        "concept_ids": [
+          "MT-N-D",
+          "MT-N-TT"
+        ],
+        "evidence_ids": [
+          "course:MT-N-D",
+          "course:MT-N-TT"
+        ],
+        "relation_ids": [
+          "edge-60"
+        ],
+        "choices": [
+          "d6",
+          "d7",
+          "d17"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "神经翻译的六类挑战 · Koehn 与 Knowles, 2017",
+            "url": "https://aclanthology.org/W17-3204/"
+          }
+        ]
+      },
+      {
+        "id": "d6",
+        "question": "参考译文分数更高却没被找到，是什么问题？",
+        "answer": "在相同计分和约束下，已知更高分候选却未返回，提示搜索近似存在问题。若错误译文本来就更高分，则还需要检查模型目标，而不是只扩大束宽。",
+        "focus": "MT-N-D",
+        "concept_ids": [
+          "MT-N-D",
+          "MT-N-TT"
+        ],
+        "evidence_ids": [
+          "course:MT-N-D",
+          "course:MT-N-TT"
+        ],
+        "relation_ids": [
+          "edge-60"
+        ],
+        "choices": [
+          "d7",
+          "d5",
+          "d3"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "神经翻译的六类挑战 · Koehn 与 Knowles, 2017",
+            "url": "https://aclanthology.org/W17-3204/"
+          }
+        ]
+      },
+      {
+        "id": "d7",
+        "question": "怎样比较长短不同的候选，才不被长度牵着走？",
+        "answer": "对数概率求和通常随长度增加而降低，可以引入长度归一化等评分规则。但归一化也改变偏好，系数应在验证集选择，不能视为质量保证。",
+        "focus": "MT-N-D",
+        "concept_ids": [
+          "MT-N-D",
+          "LRE-LE-A"
+        ],
+        "evidence_ids": [
+          "course:MT-N-D",
+          "course:LRE-LE-A"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d8",
+          "m7",
+          "d6"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "神经翻译的六类挑战 · Koehn 与 Knowles, 2017",
+            "url": "https://aclanthology.org/W17-3204/"
+          }
+        ]
+      },
+      {
+        "id": "d8",
+        "question": "一个词被反复翻译，盯着注意力图就能修好吗？",
+        "answer": "注意力可帮助定位重复关注或遗漏，但它并非严格的词对齐证明。还要检查解码历史、终止判断和训练分布，不能把一幅热图直接当成修复结论。",
+        "focus": "MT-N-AM",
+        "concept_ids": [
+          "MT-N-AM",
+          "MT-N-AMB"
+        ],
+        "evidence_ids": [
+          "course:MT-N-AM",
+          "course:MT-N-AMB"
+        ],
+        "relation_ids": [
+          "edge-59"
+        ],
+        "choices": [
+          "d9",
+          "d7",
+          "q4"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "神经翻译的六类挑战 · Koehn 与 Knowles, 2017",
+            "url": "https://aclanthology.org/W17-3204/"
+          }
+        ]
+      },
+      {
+        "id": "d9",
+        "question": "累积注意力超过1，就一定重复翻译了吗？",
+        "answer": "不一定。一个源词可能对应多个目标子词，注意力也不等于词对齐概率。覆盖量可以作诊断信号，但阈值应结合词粒度和任务，不能机械判错。",
+        "focus": "MT-N-AM",
+        "concept_ids": [
+          "MT-N-AM",
+          "MT-N-D"
+        ],
+        "evidence_ids": [
+          "course:MT-N-AM",
+          "course:MT-N-D"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d10",
+          "d8",
+          "m4"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "神经翻译的六类挑战 · Koehn 与 Knowles, 2017",
+            "url": "https://aclanthology.org/W17-3204/"
+          }
+        ],
+        "kind": "derivation",
+        "math": {
+          "rows": [
+            {
+              "tex": "c_i=\\sum_{t=1}^{T}\\alpha_{t,i}",
+              "reason": "累计目标各步对源位置i的注意力"
+            },
+            {
+              "tex": "0.6+0.7+0.3=1.6",
+              "reason": "超过1只是诊断线索，不是重复翻译的充分条件"
+            }
+          ],
+          "example": ""
+        }
+      },
+      {
+        "id": "d10",
+        "question": "句子单独翻得对，放回文章里为什么不对？",
+        "answer": "指代、时间和术语常依赖前文。单句输入可能缺少判断依据，逐句最优也未必保持篇章一致；应比较加入上下文前后的具体变化。",
+        "focus": "MT-N-DOC",
+        "concept_ids": [
+          "MT-N-DOC",
+          "MT-N-EDF"
+        ],
+        "evidence_ids": [
+          "course:MT-N-DOC",
+          "course:MT-N-EDF"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d11",
+          "q10",
+          "d15"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "神经翻译的六类挑战 · Koehn 与 Knowles, 2017",
+            "url": "https://aclanthology.org/W17-3204/"
+          }
+        ]
+      },
+      {
+        "id": "d11",
+        "question": "“它”指公司还是产品，应该让译文随便选吗？",
+        "answer": "先查看上文的候选对象与语义约束，必要时保留歧义或请求上下文。目标语言可能迫使作性别、数或指代选择，但不因此获得额外事实。",
+        "focus": "MT-N-DOC",
+        "concept_ids": [
+          "MT-N-DOC",
+          "SSA-SSA"
+        ],
+        "evidence_ids": [
+          "course:MT-N-DOC",
+          "course:SSA-SSA"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d12",
+          "d10",
+          "d0"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "神经翻译的六类挑战 · Koehn 与 Knowles, 2017",
+            "url": "https://aclanthology.org/W17-3204/"
+          }
+        ]
+      },
+      {
+        "id": "d12",
+        "question": "多给几段上下文，为什么也可能引入错误？",
+        "answer": "更多上下文可能带来无关实体、过期指代和主题干扰。应检查有效上下文窗口，并用删除或替换上下文的对照判断收益来自哪里。",
+        "focus": "MT-N-DOC",
+        "concept_ids": [
+          "MT-N-DOC",
+          "SSA-NN-AM"
+        ],
+        "evidence_ids": [
+          "course:MT-N-DOC",
+          "course:SSA-NN-AM"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d13",
+          "d11",
+          "d19"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "神经翻译的六类挑战 · Koehn 与 Knowles, 2017",
+            "url": "https://aclanthology.org/W17-3204/"
+          }
+        ]
+      },
+      {
+        "id": "d13",
+        "question": "新闻模型翻译医学文本，主要问题是什么？",
+        "answer": "新领域可能改变词义、术语和句式分布。先用领域内样本观察错误类型，再比较术语处理或适配方案，不能仅凭通用测试分数推断可用性。",
+        "focus": "MT-N-DA",
+        "concept_ids": [
+          "MT-N-DA",
+          "MT-N-TT"
+        ],
+        "evidence_ids": [
+          "course:MT-N-DA",
+          "course:MT-N-TT"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d14",
+          "d2",
+          "d17"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "神经翻译的六类挑战 · Koehn 与 Knowles, 2017",
+            "url": "https://aclanthology.org/W17-3204/"
+          }
+        ]
+      },
+      {
+        "id": "d14",
+        "question": "只用新领域继续训练，原领域能力会怎样？",
+        "answer": "新领域适配可能改变原先的参数与能力。应同时保留新旧领域验证，比较混合数据、更新范围和训练量的取舍；不是新领域分数越高越好。",
+        "focus": "MT-N-DA",
+        "concept_ids": [
+          "MT-N-DA",
+          "LM-PLM"
+        ],
+        "evidence_ids": [
+          "course:MT-N-DA",
+          "course:LM-PLM"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d15",
+          "d13",
+          "d19"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "神经翻译的六类挑战 · Koehn 与 Knowles, 2017",
+            "url": "https://aclanthology.org/W17-3204/"
+          }
+        ]
+      },
+      {
+        "id": "d15",
+        "question": "必须保留一个术语，硬约束会带来什么代价？",
+        "answer": "约束能排除不满足术语要求的候选，但可能降低句子自然度或导致搜索困难。还要检查术语屈折、语序和所处语境，避免只满足字符串要求。",
+        "focus": "MT-N-D",
+        "concept_ids": [
+          "MT-N-D",
+          "MT-N-DOC"
+        ],
+        "evidence_ids": [
+          "course:MT-N-D",
+          "course:MT-N-DOC"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d16",
+          "d2",
+          "d10"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "神经翻译的六类挑战 · Koehn 与 Knowles, 2017",
+            "url": "https://aclanthology.org/W17-3204/"
+          }
+        ]
+      },
+      {
+        "id": "d16",
+        "question": "译文只少了一个“不”，BLEU能充分反映吗？",
+        "answer": "词组重合可能仍然很高，但否定丢失已改变句意。应补充关键事实、否定和实体检查；总体自动指标不能替代有针对性的错误分析。",
+        "focus": "LRE-LE-A",
+        "concept_ids": [
+          "LRE-LE-A",
+          "MT-N-EDF"
+        ],
+        "evidence_ids": [
+          "course:LRE-LE-A",
+          "course:MT-N-EDF"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d17",
+          "m10",
+          "d1"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "神经翻译的六类挑战 · Koehn 与 Knowles, 2017",
+            "url": "https://aclanthology.org/W17-3204/"
+          }
+        ]
+      },
+      {
+        "id": "d17",
+        "question": "合理改写与参考不同，自动分数低就一定不好吗？",
+        "answer": "不一定。单条参考不能覆盖全部正确表达。可结合多参考、语义评估与人工判断；还要说明评价条件，避免拿一个指标给所有任务排序。",
+        "focus": "LRE-LE-A",
+        "concept_ids": [
+          "LRE-LE-A",
+          "LRE-LE-M"
+        ],
+        "evidence_ids": [
+          "course:LRE-LE-A",
+          "course:LRE-LE-M"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d18",
+          "m11",
+          "d0"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "神经翻译的六类挑战 · Koehn 与 Knowles, 2017",
+            "url": "https://aclanthology.org/W17-3204/"
+          }
+        ]
+      },
+      {
+        "id": "d18",
+        "question": "给两份译文打分时，怎样减少主观偏差？",
+        "answer": "隐去系统身份、打乱呈现顺序，并分别标注忠实、流畅和关键错误。多人评价时保留分歧与规则，必要时按同一源句成对比较。",
+        "focus": "LRE-LE-M",
+        "concept_ids": [
+          "LRE-LE-M",
+          "MT-N-DOC"
+        ],
+        "evidence_ids": [
+          "course:LRE-LE-M",
+          "course:MT-N-DOC"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d19",
+          "d16",
+          "d17"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "神经翻译的六类挑战 · Koehn 与 Knowles, 2017",
+            "url": "https://aclanthology.org/W17-3204/"
+          }
+        ]
+      },
+      {
+        "id": "d19",
+        "question": "怎样证明改进来自解码，而不是换了测试内容？",
+        "answer": "固定源句、模型、术语和评价规则，只改变解码设置；同时记录质量、速度与长短句表现。若改动多个环节，应拆成对照才能定位贡献。",
+        "focus": "LRE-LE-A",
+        "concept_ids": [
+          "LRE-LE-A",
+          "MT-N-D"
+        ],
+        "evidence_ids": [
+          "course:LRE-LE-A",
+          "course:MT-N-D"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d0",
+          "d6",
+          "d14"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "神经翻译的六类挑战 · Koehn 与 Knowles, 2017",
+            "url": "https://aclanthology.org/W17-3204/"
+          }
         ]
       }
     ],
@@ -2836,6 +5659,35 @@
         "url": "https://aclanthology.org/P02-1040/"
       }
     ],
+    "deepening": {
+      "added": 20,
+      "routes": [
+        [
+          "d0",
+          "d1",
+          "d2",
+          "d3",
+          "d4",
+          "d5"
+        ],
+        [
+          "d6",
+          "d7",
+          "d8",
+          "d9",
+          "d10",
+          "d11"
+        ],
+        [
+          "d12",
+          "d13",
+          "d14",
+          "d15",
+          "d16",
+          "d17"
+        ]
+      ]
+    },
     "concept_ids": [
       "MT-N-T",
       "MT-N-EDF",
@@ -2852,7 +5704,12 @@
       "MT-N-D",
       "MT-N-DOC",
       "LRE-LE-M",
-      "LRE-LE-A"
+      "LRE-LE-A",
+      "TC-TTC-TPP",
+      "SSA-SSA",
+      "SSA-NN-AM",
+      "MT-N-DA",
+      "LM-PLM"
     ]
   },
   {
@@ -2889,9 +5746,9 @@
         "relation_ids": [],
         "discussion": "将“菜很好吃”和“服务太慢”分别放到对应对象下讨论。两个局部评价可以共存，不能把其中一个词的情感直接复制给句子里的所有对象。",
         "choices": [
+          "d0",
           "m0",
-          "q1",
-          "q3"
+          "q1"
         ],
         "math": {
           "rows": [
@@ -3100,9 +5957,9 @@
         "relation_ids": [],
         "discussion": "把句子改成“菜不难吃，但服务仍然慢”，讨论只数情感词可能遗漏什么。回到课程词典与混合方法章节，不声称页面运行了情感模型。",
         "choices": [
-          "m8",
-          "q9",
-          "q1"
+          "d6",
+          "m5",
+          "q9"
         ]
       },
       {
@@ -3123,9 +5980,9 @@
         "relation_ids": [],
         "discussion": "从餐饮换成“拍照清楚，但续航一般”，比较对象和评价表达的变化。提出需要怎样的标注与评价，不能用原例的表现代替跨领域结果。",
         "choices": [
-          "m9",
-          "q0",
-          "q2"
+          "d11",
+          "m11",
+          "q0"
         ]
       },
       {
@@ -3468,9 +6325,9 @@
           "example": ""
         },
         "choices": [
+          "d16",
           "m11",
-          "q0",
-          "m1"
+          "q0"
         ]
       },
       {
@@ -3499,9 +6356,579 @@
           "example": "0.5\\cdot0.9+0.5\\cdot0.5=0.70"
         },
         "choices": [
-          "q1",
+          "d11",
           "q1",
           "m2"
+        ]
+      },
+      {
+        "id": "d0",
+        "question": "“菜好吃但贵”，是在评价一个方面还是两个？",
+        "answer": "同一对象可以涉及口味和价格两个方面，极性也可能不同。先定义方面粒度，再分别绑定评价；不能把一个对象强行压成一个情感标签。",
+        "focus": "SA-SAG-A",
+        "concept_ids": [
+          "SA-SAG-A",
+          "SA-SAT-AE"
+        ],
+        "evidence_ids": [
+          "course:SA-SAG-A",
+          "course:SA-SAT-AE"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d1",
+          "m0",
+          "q2"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "方面级情感任务定义 · SemEval 2014",
+            "url": "https://aclanthology.org/S14-2004/"
+          }
+        ]
+      },
+      {
+        "id": "d1",
+        "question": "没出现“服务”二字，“等了两小时”还算方面评价吗？",
+        "answer": "方面可能隐含在事件中，但等待也不必然表达负面态度。需要区分方面线索、客观事实与作者评价，并按标注规范处理隐含方面。",
+        "focus": "SA-SAT-AE",
+        "concept_ids": [
+          "SA-SAT-AE",
+          "SA-SAT-SC"
+        ],
+        "evidence_ids": [
+          "course:SA-SAT-AE",
+          "course:SA-SAT-SC"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d2",
+          "d3",
+          "d9"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "方面级情感任务定义 · SemEval 2014",
+            "url": "https://aclanthology.org/S14-2004/"
+          }
+        ]
+      },
+      {
+        "id": "d2",
+        "question": "“屏幕很亮”是赞扬还是客观描述？",
+        "answer": "它可能是事实，也可能在特定需求下表达满意或不满。先判断主观评价是否存在，再确定极性；不要把属性词永久绑定为好或坏。",
+        "focus": "SA-SAT-SC",
+        "concept_ids": [
+          "SA-SAT-SC",
+          "SA-SAT-SUB"
+        ],
+        "evidence_ids": [
+          "course:SA-SAT-SC",
+          "course:SA-SAT-SUB"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d3",
+          "d11",
+          "q3"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "方面级情感任务定义 · SemEval 2014",
+            "url": "https://aclanthology.org/S14-2004/"
+          }
+        ]
+      },
+      {
+        "id": "d3",
+        "question": "方面边界标错一点，为什么极性也会跟着错？",
+        "answer": "方面跨度决定情感要绑定的对象。若把相邻对象混在一起，极性分类即使识别了情感词，也可能回答了错误对象的问题。",
+        "focus": "SA-SAT-AE",
+        "concept_ids": [
+          "SA-SAT-AE",
+          "SA-SAM-DL-A"
+        ],
+        "evidence_ids": [
+          "course:SA-SAT-AE",
+          "course:SA-SAM-DL-A"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d4",
+          "m10",
+          "d16"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "方面级情感任务定义 · SemEval 2014",
+            "url": "https://aclanthology.org/S14-2004/"
+          }
+        ]
+      },
+      {
+        "id": "d4",
+        "question": "“它便宜，屏幕却不行”，两段评价如何对齐？",
+        "answer": "先确定“它”的指代范围，再区分整体价格与屏幕质量。最近的名词不一定就是评价对象，指代和句法线索需要共同参与绑定。",
+        "focus": "SA-SAG-A",
+        "concept_ids": [
+          "SA-SAG-A",
+          "SA-SAT-AE"
+        ],
+        "evidence_ids": [
+          "course:SA-SAG-A",
+          "course:SA-SAT-AE"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d5",
+          "d0",
+          "d3"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "方面级情感任务定义 · SemEval 2014",
+            "url": "https://aclanthology.org/S14-2004/"
+          }
+        ]
+      },
+      {
+        "id": "d5",
+        "question": "看到“但是”，能把前半句的情感全丢掉吗？",
+        "answer": "不能。转折可能改变强调重点，却不自动取消前半句评价。方面级分析应分别保留各方面极性，整体总结则需说明聚合原则。",
+        "focus": "SA-SAM-L",
+        "concept_ids": [
+          "SA-SAM-L",
+          "SA-SAG-A"
+        ],
+        "evidence_ids": [
+          "course:SA-SAM-L",
+          "course:SA-SAG-A"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d6",
+          "d12",
+          "q6"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "方面级情感任务定义 · SemEval 2014",
+            "url": "https://aclanthology.org/S14-2004/"
+          }
+        ]
+      },
+      {
+        "id": "d6",
+        "question": "“不难吃”和“不太好吃”，为什么不能一起翻转？",
+        "answer": "否定的作用范围、程度词与原词强度不同。“不难吃”未必等于强烈好评；规则需要区分这些结构，遇到复杂表达时保留不确定性。",
+        "focus": "SA-SAM-L",
+        "concept_ids": [
+          "SA-SAM-L",
+          "SA-SAT-SUB"
+        ],
+        "evidence_ids": [
+          "course:SA-SAM-L",
+          "course:SA-SAT-SUB"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d7",
+          "m5",
+          "d8"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "方面级情感任务定义 · SemEval 2014",
+            "url": "https://aclanthology.org/S14-2004/"
+          }
+        ],
+        "example": "“菜不难吃，但也不太好吃”：两个否定结构是否表达相同程度？"
+      },
+      {
+        "id": "d7",
+        "question": "“好极了，又等了两小时”，表面褒义可信吗？",
+        "answer": "后续事件可能与表面赞扬冲突，构成反讽线索，但也可能需要更长上下文。仅凭一个褒义词不能确定态度，无法判断时应明确保留歧义。",
+        "focus": "SA-SAT-IL",
+        "concept_ids": [
+          "SA-SAT-IL",
+          "SA-SAM-L"
+        ],
+        "evidence_ids": [
+          "course:SA-SAT-IL",
+          "course:SA-SAM-L"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d8",
+          "d1",
+          "d18"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "方面级情感任务定义 · SemEval 2014",
+            "url": "https://aclanthology.org/S14-2004/"
+          }
+        ]
+      },
+      {
+        "id": "d8",
+        "question": "“以前很好，现在一般”，最终该保留哪个评价？",
+        "answer": "时间不同的评价可以同时成立。若任务问当前体验，应筛选当前时间；若任务做变化分析，则要保留前后两项，不能简单平均。",
+        "focus": "SA-SAG-A",
+        "concept_ids": [
+          "SA-SAG-A",
+          "SA-SAT-SUB"
+        ],
+        "evidence_ids": [
+          "course:SA-SAG-A",
+          "course:SA-SAT-SUB"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d9",
+          "d6",
+          "d12"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "方面级情感任务定义 · SemEval 2014",
+            "url": "https://aclanthology.org/S14-2004/"
+          }
+        ]
+      },
+      {
+        "id": "d9",
+        "question": "“朋友说不错，但我不喜欢”，意见属于谁？",
+        "answer": "需要区分被引用的他人观点与作者自己的评价，再按任务决定提取哪一方。没有观点持有者的信息，合并极性容易把矛盾表达误判为中性。",
+        "focus": "SA-SAT-SUB",
+        "concept_ids": [
+          "SA-SAT-SUB",
+          "SA-SAG-A"
+        ],
+        "evidence_ids": [
+          "course:SA-SAT-SUB",
+          "course:SA-SAG-A"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d10",
+          "d4",
+          "d8"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "方面级情感任务定义 · SemEval 2014",
+            "url": "https://aclanthology.org/S14-2004/"
+          }
+        ]
+      },
+      {
+        "id": "d10",
+        "question": "“A比B便宜”是在夸A，还是只陈述比较？",
+        "answer": "比较只给出相对关系，未必包含绝对满意。还需要评价标准与作者态度；“更便宜”不自动说明两者都便宜，也不表示质量更好。",
+        "focus": "SA-SAG-A",
+        "concept_ids": [
+          "SA-SAG-A",
+          "SA-SAT-SUB"
+        ],
+        "evidence_ids": [
+          "course:SA-SAG-A",
+          "course:SA-SAT-SUB"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d11",
+          "d2",
+          "d0"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "方面级情感任务定义 · SemEval 2014",
+            "url": "https://aclanthology.org/S14-2004/"
+          }
+        ]
+      },
+      {
+        "id": "d11",
+        "question": "“便宜”在耳机和奢侈品评价里意思相同吗？",
+        "answer": "同一词的评价方向可能随领域、目标和上下文变化。迁移时要检查方面分布、词义和标注标准，不能直接把源领域词典当成普适规则。",
+        "focus": "SA-SAT-SC-CD",
+        "concept_ids": [
+          "SA-SAT-SC-CD",
+          "SA-SAM-L"
+        ],
+        "evidence_ids": [
+          "course:SA-SAT-SC-CD",
+          "course:SA-SAM-L"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d12",
+          "q9",
+          "d7"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "方面级情感任务定义 · SemEval 2014",
+            "url": "https://aclanthology.org/S14-2004/"
+          }
+        ]
+      },
+      {
+        "id": "d12",
+        "question": "为什么不能把正面词和负面词相加就出总评？",
+        "answer": "不同方面的重要性和评价尺度可能不同，正负词也不一定可直接相消。整体结论需要明确聚合目标，并保留方面明细供核对。",
+        "focus": "SA-SAG",
+        "concept_ids": [
+          "SA-SAG",
+          "SA-SAG-A"
+        ],
+        "evidence_ids": [
+          "course:SA-SAG",
+          "course:SA-SAG-A"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d13",
+          "m4",
+          "d5"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "方面级情感任务定义 · SemEval 2014",
+            "url": "https://aclanthology.org/S14-2004/"
+          }
+        ]
+      },
+      {
+        "id": "d13",
+        "question": "一个加权总分背后，能藏着完全不同的体验吗？",
+        "answer": "可以。不同方面分数组合可能得到同一总分；权重也体现需求。展示总评时应保留方面值，并说明这只是教学设定的聚合，不是普适满意度。",
+        "focus": "SA-SAG-A",
+        "concept_ids": [
+          "SA-SAG-A",
+          "LRE-LE-A"
+        ],
+        "evidence_ids": [
+          "course:SA-SAG-A",
+          "course:LRE-LE-A"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d14",
+          "d12",
+          "d10"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "方面级情感任务定义 · SemEval 2014",
+            "url": "https://aclanthology.org/S14-2004/"
+          }
+        ],
+        "kind": "derivation",
+        "math": {
+          "rows": [
+            {
+              "tex": "S=\\sum_a w_as_a,\\quad \\sum_a w_a=1",
+              "reason": "仅在明确定义方面分数与权重时讨论该教学聚合"
+            },
+            {
+              "tex": "0.5(1)+0.5(-1)=0.5(0)+0.5(0)=0",
+              "reason": "相同总分可以隐藏完全不同的方面体验"
+            }
+          ],
+          "example": ""
+        },
+        "example": "教学设定：只比较口味与服务，各占一半权重，单项分数采用−1、0、1。"
+      },
+      {
+        "id": "d14",
+        "question": "某个方面没被提到，能当作“中性”吗？",
+        "answer": "未提及表示缺少该方面评价，中性表示存在可判断的中性态度。把缺失补成中性会改变类别比例与训练目标，也可能掩盖对象抽取失败。",
+        "focus": "SA-SAT-SUB",
+        "concept_ids": [
+          "SA-SAT-SUB",
+          "SA-SAT-AE"
+        ],
+        "evidence_ids": [
+          "course:SA-SAT-SUB",
+          "course:SA-SAT-AE"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d15",
+          "d1",
+          "d3"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "方面级情感任务定义 · SemEval 2014",
+            "url": "https://aclanthology.org/S14-2004/"
+          }
+        ]
+      },
+      {
+        "id": "d15",
+        "question": "少数负面样本很重要，应该只提高负类权重吗？",
+        "answer": "加权可以调整优化侧重，但也可能增加误报。应同时观察负类召回、精确率和错误代价，区分漏检负面与误伤正常评价的影响。",
+        "focus": "SA-SAM-DL-A",
+        "concept_ids": [
+          "SA-SAM-DL-A",
+          "LRE-LE-A"
+        ],
+        "evidence_ids": [
+          "course:SA-SAM-DL-A",
+          "course:LRE-LE-A"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d16",
+          "m6",
+          "d14"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "方面级情感任务定义 · SemEval 2014",
+            "url": "https://aclanthology.org/S14-2004/"
+          }
+        ]
+      },
+      {
+        "id": "d16",
+        "question": "方面识别90%、极性也90%，整项就有90%吗？",
+        "answer": "整项要求对象与极性共同正确。若后一个90%是在对象正确条件下测得，联合正确率为0.9乘0.9；若两者评测条件不同，就不能直接相乘。",
+        "focus": "SA-SAG-A",
+        "concept_ids": [
+          "SA-SAG-A",
+          "LRE-LE-A"
+        ],
+        "evidence_ids": [
+          "course:SA-SAG-A",
+          "course:LRE-LE-A"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d17",
+          "m10",
+          "d3"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "方面级情感任务定义 · SemEval 2014",
+            "url": "https://aclanthology.org/S14-2004/"
+          }
+        ],
+        "kind": "derivation",
+        "math": {
+          "rows": [
+            {
+              "tex": "P(A\\cap S)=P(A)P(S\\mid A)",
+              "reason": "A为方面正确；S为极性正确"
+            },
+            {
+              "tex": "0.9\\times0.9=0.81",
+              "reason": "第二个0.9必须是方面正确条件下的极性正确率"
+            }
+          ],
+          "example": ""
+        }
+      },
+      {
+        "id": "d17",
+        "question": "只在“已经找对的方面”上测极性，会漏掉什么？",
+        "answer": "会忽略未检出的方面和误检对象。可以单独报告条件极性分数，但还需用完整预测与标注匹配，评价端到端的方面与极性组合。",
+        "focus": "LRE-LE-A",
+        "concept_ids": [
+          "LRE-LE-A",
+          "SA-SAG-A"
+        ],
+        "evidence_ids": [
+          "course:LRE-LE-A",
+          "course:SA-SAG-A"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d18",
+          "m7",
+          "d16"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "方面级情感任务定义 · SemEval 2014",
+            "url": "https://aclanthology.org/S14-2004/"
+          }
+        ]
+      },
+      {
+        "id": "d18",
+        "question": "怎样检查模型是否真的理解否定与转折？",
+        "answer": "构造只改变否定范围、对象或转折结构的成对例句，预先标明哪些方面应该改变。再观察无关方面是否保持不变，避免只记某个触发词。",
+        "focus": "LRE-LR-C",
+        "concept_ids": [
+          "LRE-LR-C",
+          "SA-SAM-DL-A"
+        ],
+        "evidence_ids": [
+          "course:LRE-LR-C",
+          "course:SA-SAM-DL-A"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d19",
+          "d6",
+          "d5"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "方面级情感任务定义 · SemEval 2014",
+            "url": "https://aclanthology.org/S14-2004/"
+          }
+        ]
+      },
+      {
+        "id": "d19",
+        "question": "想改进情感系统，先优化哪一层最划算？",
+        "answer": "按对象漏检、绑定错误、语境误判和领域变化统计错例，再固定其他部分做对照。每层收益都要放回完整任务检查，不能只展示局部最好成绩。",
+        "focus": "LRE-LE-A",
+        "concept_ids": [
+          "LRE-LE-A",
+          "SA-SAG-A"
+        ],
+        "evidence_ids": [
+          "course:LRE-LE-A",
+          "course:SA-SAG-A"
+        ],
+        "relation_ids": [],
+        "choices": [
+          "d0",
+          "d17",
+          "d11"
+        ],
+        "extension": true,
+        "references": [
+          {
+            "title": "方面级情感任务定义 · SemEval 2014",
+            "url": "https://aclanthology.org/S14-2004/"
+          }
         ]
       }
     ],
@@ -3513,6 +6940,35 @@
         "url": "https://web.stanford.edu/~jurafsky/slp3/4.pdf"
       }
     ],
+    "deepening": {
+      "added": 20,
+      "routes": [
+        [
+          "d0",
+          "d1",
+          "d2",
+          "d3",
+          "d4",
+          "d5"
+        ],
+        [
+          "d6",
+          "d7",
+          "d8",
+          "d9",
+          "d10",
+          "d11"
+        ],
+        [
+          "d12",
+          "d13",
+          "d14",
+          "d15",
+          "d16",
+          "d17"
+        ]
+      ]
+    },
     "concept_ids": [
       "SA-SAG-A",
       "SA-SAT-SUB",
@@ -3529,7 +6985,10 @@
       "SA-SAM-H",
       "SA-SAT-SC-CD",
       "LRE-LE-A",
-      "SA-SAM-DL-A"
+      "SA-SAM-DL-A",
+      "SA-SAT-SC",
+      "SA-SAT-IL",
+      "LRE-LR-C"
     ]
   },
   {

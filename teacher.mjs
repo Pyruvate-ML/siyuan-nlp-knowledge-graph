@@ -71,10 +71,11 @@ function runPath(from,to){$('pathFrom').value=index.nodes.has(from)?from:'IE-NER
 }
 function currentCase(){return scenarios[caseIndex];}
 function renderProjectWork(){
-  const count=scenarios.reduce((n,c)=>n+c.points.length,0),derivations=scenarios.reduce((n,c)=>n+c.points.filter(p=>p.id.startsWith('m')).length,0);
+  const count=scenarios.reduce((n,c)=>n+c.points.length,0),derivations=scenarios.reduce((n,c)=>n+c.points.filter(p=>p.id.startsWith('m')||p.kind==='derivation').length,0);
+  const lengths=scenarios.map(c=>c.points.length);
   const rows=[
     ['课程图谱接入',index.nodes.size+' 个知识点、'+index.edges.length+' 条显式关系，另保留章节层级','按概念组织课程，找到当前知识的基础、关联与所属章节。'],
-    ['学习内容编排',scenarios.length+' 个情景、'+count+' 个可探索问题，每情景 20–24 个问题','把概念放入具体任务；通过分支探索选择不同的理解方向。'],
+    ['学习内容编排',scenarios.length+' 个情景、'+count+' 个可探索问题，每情景 '+Math.min(...lengths)+'–'+Math.max(...lengths)+' 个问题','把概念放入具体任务；通过分支探索选择不同的理解方向。'],
     ['公式推导设计',derivations+' 个推导问题，配合中间变形与数值代入','让公式的来由和变化过程可见，连接直观理解与数学表达。'],
     ['图谱交互与溯源','讲解和图谱同步、主次互换、有向路径验证、课程原文追溯','在同一处阅读、探索和核对，查看一条联系为何成立。'],
   ];
@@ -148,13 +149,14 @@ function textPages(text,limit){const pages=[];while(text.length>limit){let cut=M
 function renderSource(){
   const n=index.nodes.get(point.focus),full=n.doc||n.summary||'暂无独立正文。';
   sourcePages=textPages(full,matchMedia('(max-width:650px)').matches?180:360);sourcePage=Math.min(sourcePage,sourcePages.length-1);
-  $('sourceTitle').textContent=n.title;$('sourceLabel').textContent=n.doc?'课程收录原文':'节点摘要 · 未收录独立正文';
+  $('sourceTitle').textContent=n.title;$('sourceLabel').textContent=(n.doc?'课程收录原文':'节点摘要 · 未收录独立正文')+(point.extension?' · 当前追问为延伸讨论，参考资料见下方':'');
   $('sourceText').textContent=sourcePages[sourcePage];$('sourceCounter').textContent=`${sourcePage+1} / ${sourcePages.length} 页`;
   $('previousSourcePage').disabled=sourcePage===0;$('nextSourcePage').disabled=sourcePage===sourcePages.length-1;
   $('sourceOrigin').textContent=`${index.graph.meta.source} · 章节 ${n.code} · course:${n.id}`;
   $('sourceCopy').dataset.focus=point.focus;
   const refs=$('mathReferences');refs.replaceChildren();
-  if(currentCase().references?.length){refs.append(node('h3','推导参考'));for(const r of currentCase().references){const a=node('a',r.title);a.href=r.url;a.target='_blank';a.rel='noopener noreferrer';refs.append(a);}}
+  const references=[...new Map([...(point.references||[]),...(currentCase().references||[])].map(r=>[r.url,r])).values()];
+  if(references.length){refs.append(node('h3',point.extension?'延伸讨论与推导参考':'推导参考'));for(const r of references){const a=node('a',r.title);a.href=r.url;a.target='_blank';a.rel='noopener noreferrer';refs.append(a);}}
   if(point.source_note)refs.prepend(node('p',point.source_note,'source-correction'));
 }
 function renderCase(id,key,view){
@@ -169,7 +171,7 @@ function renderCase(id,key,view){
   lastCaseHash=journeyHash(scenario,point.id,mode);
   history.replaceState({journey:{caseId:scenario.id,pointId:point.id,trail}},'',lastCaseHash);
   $('caseTitle').textContent=scenario.title.split('：')[0];$('currentQuestion').textContent=point.question;
-  $('currentAnswer').textContent=point.answer;$('scenarioExample').textContent=scenario.example;
+  $('currentAnswer').textContent=point.answer;$('scenarioExample').textContent=point.example||scenario.example;
   renderDerivation();
   $('toggleView').textContent='交换主次';$('toggleView').setAttribute('aria-label',mode==='question'?'放大图谱，将讲解移到旁边':'放大讲解，将图谱移到旁边');
   const mainPane=$(mode==='question'?'questionView':'graphView'),previewPane=$(mode==='question'?'graphView':'questionView');
