@@ -1,0 +1,7 @@
+{
+  "name": "KaTeX",
+  "version": "0.19.1",
+  "license": "MIT",
+  "source": "https://github.com/KaTeX/KaTeX/releases/tag/v0.19.1",
+  "delivery": "Self-hosted ES module; MathML output; no runtime CDN requests."
+}
